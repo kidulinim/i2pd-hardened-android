@@ -1,0 +1,11 @@
+# i2pd-hardened Android: text that each job's own output must contain, checked by
+# .hardened/ci-evidence.sh (the CI evidence job). Format: job name|when|text
+#   when: "always" on every run, "tag" only on release tags.
+Build the arm64 APK|always|i2pd-hardened core:
+Build the arm64 APK|always|BUILD SUCCESSFUL
+Build the arm64 APK|always|package: name='io.github.kidulinim.i2pd.hardened'
+Build the arm64 APK|always|application-label:'i2pd Hardened'
+Build the arm64 APK|always|native-code: 'arm64-v8a'
+Build the arm64 APK|tag|Verifies
+Build the arm64 APK|tag|Signer #1 certificate SHA-256 digest:
+GitHub release|tag|github.com/kidulinim/i2pd-hardened-android/releases/tag/

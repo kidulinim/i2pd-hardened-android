@@ -168,3 +168,25 @@ jobs:
           } > notes.md
           gh release create "$GITHUB_REF_NAME" *.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" \
             --title "i2pd-hardened Android $GITHUB_REF_NAME" --notes-file notes.md
+
+  # Every run (not PRs) is recorded on the ci-evidence branch: the full log of
+  # each job, its steps, the markers of .hardened/evidence-markers, overall.
+  # Readable with "git fetch https://github.com/<repo>.git ci-evidence".
+  evidence:
+    name: CI evidence
+    needs: [build, release]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .hardened
+          persist-credentials: false
+
+      - name: Record the run on the ci-evidence branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .hardened/ci-evidence.sh

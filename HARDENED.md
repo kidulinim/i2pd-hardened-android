@@ -42,6 +42,13 @@ and destination keys (your .b32 addresses stay the same) and the address book:
 6. Uninstall the old app. Do not run both routers at the same time: they would
    use the same ports and the same router identity.
 
+## CI
+
+Every run of `hardened.yml` is recorded on the `ci-evidence` branch: the full log of
+each job, its steps and the checked markers
+([.hardened/evidence-markers](.hardened/evidence-markers)), with an index in
+`STATUS.md`. A run is green only when that record is valid.
+
 ## Updates
 
 New releases follow PurpleI2P's app releases and the core's releases. The weekly
