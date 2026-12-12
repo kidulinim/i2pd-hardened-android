@@ -1,3 +1,8 @@
+> **i2pd-hardened**: this repository's `hardened` branch is the i2pd Android app 3.0.0 with the
+> [i2pd-hardened](https://github.com/kidulinim/i2pd-hardened) core (i2pd 3.0.0.1 with security and
+> robustness fixes), arm64, application id `io.github.kidulinim.i2pd.hardened`. Not affiliated with or
+> endorsed by the PurpleI2P project. See [HARDENED.md](HARDENED.md).
+
 [![GitHub release](https://img.shields.io/github/release/PurpleI2P/i2pd-android.svg?label=latest%20release)](https://github.com/PurpleI2P/i2pd-android/releases/latest)
 [![License](https://img.shields.io/github/license/PurpleI2P/i2pd-android.svg)](https://github.com/PurpleI2P/i2pd-android/blob/openssl/LICENSE)
 [![Android CI](https://github.com/PurpleI2P/i2pd-android/actions/workflows/android.yml/badge.svg)](https://github.com/PurpleI2P/i2pd-android/actions/workflows/android.yml)
