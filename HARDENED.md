@@ -51,6 +51,8 @@ each job, its steps and the checked markers
 
 ## Updates
 
+How this build is kept up to date with PurpleI2P's app and the core: [MAINTAINING.md](MAINTAINING.md).
+
 New releases follow PurpleI2P's app releases and the core's releases. The weekly
 `upstream check` workflow opens an issue when either moves.
 

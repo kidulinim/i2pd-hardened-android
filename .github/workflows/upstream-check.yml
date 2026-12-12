@@ -1,6 +1,6 @@
 # i2pd-hardened Android: once a week, open an issue when
 #  - PurpleI2P releases an app version newer than .hardened/upstream-base, or
-#  - the hardened branch of kidulinim/i2pd-hardened has moved past the binary/jni/i2pd submodule.
+#  - kidulinim/i2pd-hardened has a release (tag <i2pd version>-hardened<n>) other than the submodule's commit.
 name: upstream check
 
 on:
@@ -38,17 +38,26 @@ jobs:
             open_issue "Upstream i2pd-android $latest released (hardened base: $base)" \
               "PurpleI2P released i2pd-android $latest; the hardened branch is on $base.
 
-          To do: rebase the hardened commits onto $latest, keep binary/jni/i2pd on kidulinim/i2pd-hardened, update .hardened/upstream-base and versionName, tag a new release.
+          To do: MAINTAINING.md, procedure B (move our commits onto $latest, keep binary/jni/i2pd on the newest i2pd-hardened release, versionName and versionCode, release).
 
           Upstream: https://github.com/PurpleI2P/i2pd-android/releases/tag/$latest"
           fi
 
+          # the core's newest release tag (<i2pd version>-hardened<n>) and its commit
           core=$(git ls-tree HEAD binary/jni/i2pd | awk '{print $3}')
-          head=$(git ls-remote https://github.com/kidulinim/i2pd-hardened.git refs/heads/hardened | awk '{print $1}')
-          echo "core: submodule=$core i2pd-hardened hardened=$head"
-          if [ -n "$head" ] && [ "$head" != "$core" ]; then
-            open_issue "i2pd-hardened moved to ${head:0:8} (submodule: ${core:0:8})" \
-              "The hardened branch of kidulinim/i2pd-hardened is at $head, binary/jni/i2pd is at $core.
+          refs=$(git ls-remote --tags https://github.com/kidulinim/i2pd-hardened.git)
+          tag=$(printf '%s\n' "$refs" | awk '{print $2}' | grep -v '\^{}$' | sed 's|^refs/tags/||' \
+            | grep -E '^[0-9]+(\.[0-9]+)+-hardened[0-9]+$' | sort -V | tail -1 || true)
+          if [ -z "$tag" ]; then
+            echo "core: no release tag in kidulinim/i2pd-hardened yet"
+            exit 0
+          fi
+          rel=$(printf '%s\n' "$refs" | awk -v r="refs/tags/$tag^{}" '$2 == r {print $1}')
+          [ -n "$rel" ] || rel=$(printf '%s\n' "$refs" | awk -v r="refs/tags/$tag" '$2 == r {print $1}')
+          echo "core: submodule=$core newest core release=$tag ($rel)"
+          if [ "$rel" != "$core" ]; then
+            open_issue "i2pd-hardened $tag released (submodule: ${core:0:8})" \
+              "kidulinim/i2pd-hardened released $tag ($rel); binary/jni/i2pd is at $core.
 
-          To do: git -C binary/jni/i2pd fetch origin hardened && git -C binary/jni/i2pd checkout $head, commit the submodule, raise versionName (and versionCode if the core changed), tag a new release."
+          To do: MAINTAINING.md, \"The core: a new release of i2pd-hardened\" (submodule to $tag, versionName and versionCode up, release)."
           fi
