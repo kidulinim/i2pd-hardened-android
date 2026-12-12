@@ -1,3 +1,4 @@
 [submodule "i2pd"]
 	path = binary/jni/i2pd
-	url = https://github.com/PurpleI2P/i2pd.git
+	url = https://github.com/kidulinim/i2pd-hardened.git
+	branch = hardened

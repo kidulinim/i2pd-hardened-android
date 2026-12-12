@@ -19,19 +19,24 @@ android {
     ndkVersion = libs.versions.ndk.get()
 
     defaultConfig {
-        applicationId = "org.purplei2p.i2pd"
+        // i2pd-hardened: an application id of its own, so it installs next to the PurpleI2P app
+        // and is never offered as its update; the code namespace stays org.purplei2p.i2pd
+        applicationId = "io.github.kidulinim.i2pd.hardened"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 3000000
-        versionName = "3.0.0"
+        // i2pd-hardened: upstream's code + 10 per hardened release (3.0.0-hardened2 = 3000020),
+        // so every release installs over the previous one; the arm64 APK adds 3, see abiCodes
+        versionCode = 3000010
+        versionName = "3.0.0-hardened1"
     }
 
     splits {
         abi {
             isEnable = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            isUniversalApk = true
+            // i2pd-hardened: 64-bit ARM phones only, one APK
+            include("arm64-v8a")
+            isUniversalApk = false
         }
     }
 

@@ -46,7 +46,8 @@ private val COMPONENTS = listOf(
 )
 
 const val WEBSITE_URL = "https://i2pd.website"
-const val SOURCE_URL = "https://github.com/PurpleI2P/i2pd-android"
+// i2pd-hardened: sources and issues of this build
+const val SOURCE_URL = "https://github.com/kidulinim/i2pd-hardened-android"
 const val ISSUES_URL = "$SOURCE_URL/issues"
 
 /** Opens [url] in a browser; nothing happens if there is none. */
