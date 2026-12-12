@@ -1,0 +1,8 @@
+# CI evidence: kidulinim/i2pd-hardened-android
+
+Written by the workflow's `CI evidence` job after every run. Each run's
+logs and result: `runs/<commit>/<run id>-<attempt>/`. Newest first, last 100 runs.
+
+| recorded (UTC) | commit | ref | event | overall | run | evidence |
+|---|---|---|---|---|---|---|
+| 2026-12-12T22:02:18Z | d864c062 | hardened | push | invalid | [49030968425-1](https://github.com/kidulinim/i2pd-hardened-android/actions/runs/49030968425) | [runs/d864c0624c62acf2b4e4b93f7278217abd0ddd1d/49030968425-1](runs/d864c0624c62acf2b4e4b93f7278217abd0ddd1d/49030968425-1/result.txt) |
