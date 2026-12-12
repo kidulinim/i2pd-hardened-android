@@ -1,0 +1,54 @@
+# i2pd-hardened Android: once a week, open an issue when
+#  - PurpleI2P releases an app version newer than .hardened/upstream-base, or
+#  - the hardened branch of kidulinim/i2pd-hardened has moved past the binary/jni/i2pd submodule.
+name: upstream check
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open_issue() {
+            open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$1\" in:title" --json number --jq 'length')
+            if [ "$open" != "0" ]; then echo "already open: $1"; return; fi
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$1" --body "$2"
+          }
+
+          base=$(awk '{print $1}' .hardened/upstream-base)
+          latest=$(git ls-remote --tags --refs https://github.com/PurpleI2P/i2pd-android.git \
+            | awk -F/ '{print $3}' | grep -E '^[0-9]+(\.[0-9]+)+$' | sort -V | tail -1)
+          echo "app: base=$base latest upstream release=$latest"
+          newest=$(printf '%s\n%s\n' "$base" "$latest" | sort -V | tail -1)
+          if [ "$latest" != "$base" ] && [ "$newest" = "$latest" ]; then
+            open_issue "Upstream i2pd-android $latest released (hardened base: $base)" \
+              "PurpleI2P released i2pd-android $latest; the hardened branch is on $base.
+
+          To do: rebase the hardened commits onto $latest, keep binary/jni/i2pd on kidulinim/i2pd-hardened, update .hardened/upstream-base and versionName, tag a new release.
+
+          Upstream: https://github.com/PurpleI2P/i2pd-android/releases/tag/$latest"
+          fi
+
+          core=$(git ls-tree HEAD binary/jni/i2pd | awk '{print $3}')
+          head=$(git ls-remote https://github.com/kidulinim/i2pd-hardened.git refs/heads/hardened | awk '{print $1}')
+          echo "core: submodule=$core i2pd-hardened hardened=$head"
+          if [ -n "$head" ] && [ "$head" != "$core" ]; then
+            open_issue "i2pd-hardened moved to ${head:0:8} (submodule: ${core:0:8})" \
+              "The hardened branch of kidulinim/i2pd-hardened is at $head, binary/jni/i2pd is at $core.
+
+          To do: git -C binary/jni/i2pd fetch origin hardened && git -C binary/jni/i2pd checkout $head, commit the submodule, raise versionName (and versionCode if the core changed), tag a new release."
+          fi
