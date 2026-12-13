@@ -30,11 +30,15 @@ the general rules: the model, pushing, criteria and `ci-evidence`. They apply he
 
 - **The application id** `io.github.kidulinim.i2pd.hardened`. A new id is a different app: phones
   would not update, users would have to reinstall and restore.
-- **The signing key.** It lives in the secrets `ANDROID_KEYSTORE_BASE64`,
-  `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`, and the owner keeps an encrypted copy.
+- **The signing key.** It lives in the secrets `ANDROID_KEYSTORE_BASE64` and
+  `ANDROID_KEYSTORE_PASSWORD` (the alias, `i2pd-hardened`, is the default of the repository
+  variable `ANDROID_KEY_ALIAS`), and the owner keeps an encrypted copy.
   Android installs an update only if it is signed with the same key, and every release states the
   certificate's SHA-256. If the secrets break, restore them from the owner's copy. Never make a
   new key.
+- **No secret holds a value that appears in logs** (the alias, the repository name, a version):
+  GitHub replaces every secret's value with `***` in all logs and step names, and the CI
+  evidence markers stop matching.
 - **versionCode only goes up.** It is upstream's versionCode + 10 × n for `<upstream>-hardened<n>`
   (3.0.0-hardened1 = 3000010, -hardened2 = 3000020). The arm64 APK adds 3. Android refuses an
   update whose code is not higher.

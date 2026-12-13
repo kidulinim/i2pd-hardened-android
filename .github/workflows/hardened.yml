@@ -2,11 +2,13 @@
 # signed with the owner's key from the repository secrets. A tag <versionName>
 # (e.g. 3.0.0-hardened1) publishes a GitHub release.
 #
-# Secrets (Settings > Secrets and variables > Actions):
+# Secrets (Settings > Secrets and variables > Actions > Secrets):
 #   ANDROID_KEYSTORE_BASE64   the keystore file, base64 (base64 -w0 i2pd-hardened.jks)
 #   ANDROID_KEYSTORE_PASSWORD its password (PKCS12: the key has the same password)
-#   ANDROID_KEY_ALIAS         the key alias
 # Without them the APK is built unsigned (cannot be installed); a release tag fails.
+# The key alias is not a secret: the repository variable ANDROID_KEY_ALIAS (same page,
+# Variables), default i2pd-hardened. As a secret its value would be replaced by *** in
+# every log, and "i2pd-hardened" is in the logs and in the CI evidence markers.
 name: i2pd-hardened Android
 
 on:
@@ -78,9 +80,9 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS || 'i2pd-hardened' }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
             if [ "$GITHUB_REF_TYPE" = "tag" ]; then
               echo "::error::release tag, but the signing secrets are not set"
               exit 1
