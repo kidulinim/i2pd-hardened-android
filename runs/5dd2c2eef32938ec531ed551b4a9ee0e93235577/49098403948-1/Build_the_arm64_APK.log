@@ -1,0 +1,947 @@
+﻿2026-12-13T10:28:39.8065240Z Current runner version: '2.338.2'
+2026-12-13T10:28:39.8136529Z ##[group]Runner Image Provisioner
+2026-12-13T10:28:39.8137984Z Hosted Compute Agent
+2026-12-13T10:28:39.8139076Z Version: 20261111.635
+2026-12-13T10:28:39.8140174Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T10:28:39.8141751Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T10:28:39.8143129Z Worker ID: {0814330a-029c-4d61-81f0-e845c89ac81f}
+2026-12-13T10:28:39.8144496Z Region: eastus2
+2026-12-13T10:28:39.8145465Z Cloud: Azure
+2026-12-13T10:28:39.8146522Z ##[endgroup]
+2026-12-13T10:28:39.8149182Z ##[group]Operating System
+2026-12-13T10:28:39.8150546Z Ubuntu
+2026-12-13T10:28:39.8151890Z 24.04.5
+2026-12-13T10:28:39.8152909Z LTS
+2026-12-13T10:28:39.8154000Z ##[endgroup]
+2026-12-13T10:28:39.8155285Z ##[group]Runner Image
+2026-12-13T10:28:39.8156553Z Image: ubuntu-24.04
+2026-12-13T10:28:39.8157754Z Version: 20261129.29.1
+2026-12-13T10:28:39.8160118Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T10:28:39.8163397Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T10:28:39.8165440Z ##[endgroup]
+2026-12-13T10:28:39.8167561Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T10:28:39.8170885Z Contents: read
+2026-12-13T10:28:39.8172131Z Metadata: read
+2026-12-13T10:28:39.8173347Z ##[endgroup]
+2026-12-13T10:28:39.8176794Z Secret source: Actions
+2026-12-13T10:28:39.8178504Z Cache mode: write
+2026-12-13T10:28:39.8179748Z Prepare workflow directory
+2026-12-13T10:28:39.8665125Z Prepare all required actions
+2026-12-13T10:28:39.8767884Z Getting action download info
+2026-12-13T10:28:40.1902810Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-13T10:28:40.3923277Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+2026-12-13T10:28:40.6475080Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-13T10:28:40.7553558Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-13T10:28:41.3863334Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T10:28:41.6912132Z Complete job name: Build the arm64 APK
+2026-12-13T10:28:41.7985747Z ##[group]Run actions/checkout@v5
+2026-12-13T10:28:41.7986808Z with:
+2026-12-13T10:28:41.7987355Z   submodules: recursive
+2026-12-13T10:28:41.7988004Z   repository: kidulinim/i2pd-hardened-android
+2026-12-13T10:28:41.7993682Z   token: ***
+2026-12-13T10:28:41.7994329Z   ssh-strict: true
+2026-12-13T10:28:41.7994932Z   ssh-user: git
+2026-12-13T10:28:41.7995566Z   persist-credentials: true
+2026-12-13T10:28:41.7996221Z   clean: true
+2026-12-13T10:28:41.7996819Z   sparse-checkout-cone-mode: true
+2026-12-13T10:28:41.7997482Z   fetch-depth: 1
+2026-12-13T10:28:41.7998043Z   fetch-tags: false
+2026-12-13T10:28:41.7998657Z   show-progress: true
+2026-12-13T10:28:41.7999329Z   lfs: false
+2026-12-13T10:28:41.7999934Z   set-safe-directory: true
+2026-12-13T10:28:41.8000649Z   allow-unsafe-pr-checkout: false
+2026-12-13T10:28:41.8002028Z ##[endgroup]
+2026-12-13T10:28:42.1113727Z Syncing repository: kidulinim/i2pd-hardened-android
+2026-12-13T10:28:42.1115388Z ##[group]Getting Git version info
+2026-12-13T10:28:42.1116156Z Working directory is '/home/runner/work/i2pd-hardened-android/i2pd-hardened-android'
+2026-12-13T10:28:42.1117245Z [command]/usr/bin/git version
+2026-12-13T10:28:42.1215671Z git version 2.56.1
+2026-12-13T10:28:42.1246472Z ##[endgroup]
+2026-12-13T10:28:42.1255548Z Temporarily overriding HOME='/home/runner/work/_temp/6978dccb-f0a6-467b-af2d-8b87bbfc1460' before making global git config changes
+2026-12-13T10:28:42.1257616Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T10:28:42.1259641Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/i2pd-hardened-android/i2pd-hardened-android
+2026-12-13T10:28:42.1317869Z Deleting the contents of '/home/runner/work/i2pd-hardened-android/i2pd-hardened-android'
+2026-12-13T10:28:42.1322342Z ##[group]Initializing the repository
+2026-12-13T10:28:42.1328390Z [command]/usr/bin/git init /home/runner/work/i2pd-hardened-android/i2pd-hardened-android
+2026-12-13T10:28:42.1466174Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T10:28:42.1467684Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T10:28:42.1468451Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T10:28:42.1469933Z hint: call:
+2026-12-13T10:28:42.1470272Z hint:
+2026-12-13T10:28:42.1470704Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T10:28:42.1471151Z hint:
+2026-12-13T10:28:42.1471991Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T10:28:42.1473232Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T10:28:42.1474209Z hint:
+2026-12-13T10:28:42.1474775Z hint: 	git branch -m <name>
+2026-12-13T10:28:42.1475373Z hint:
+2026-12-13T10:28:42.1476161Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T10:28:42.1486520Z Initialized empty Git repository in /home/runner/work/i2pd-hardened-android/i2pd-hardened-android/.git/
+2026-12-13T10:28:42.1497822Z [command]/usr/bin/git remote add origin https://github.com/kidulinim/i2pd-hardened-android
+2026-12-13T10:28:42.1570792Z ##[endgroup]
+2026-12-13T10:28:42.1572159Z ##[group]Disabling automatic garbage collection
+2026-12-13T10:28:42.1578099Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T10:28:42.1628685Z ##[endgroup]
+2026-12-13T10:28:42.1637457Z ##[group]Setting up auth
+2026-12-13T10:28:42.1638059Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T10:28:42.1678657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T10:28:42.2116619Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T10:28:42.2168332Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T10:28:42.2425669Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T10:28:42.2471236Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T10:28:42.2703387Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T10:28:42.2749533Z ##[endgroup]
+2026-12-13T10:28:42.2750680Z ##[group]Fetching the repository
+2026-12-13T10:28:42.2763626Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5dd2c2eef32938ec531ed551b4a9ee0e93235577:refs/tags/3.0.0-hardened1
+2026-12-13T10:28:42.4987743Z From https://github.com/kidulinim/i2pd-hardened-android
+2026-12-13T10:28:42.4988829Z  * [new ref]         5dd2c2eef32938ec531ed551b4a9ee0e93235577 -> 3.0.0-hardened1
+2026-12-13T10:28:42.4990840Z ##[endgroup]
+2026-12-13T10:28:42.4991883Z ##[group]Determining the checkout info
+2026-12-13T10:28:42.4992790Z ##[endgroup]
+2026-12-13T10:28:42.4993344Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T10:28:42.5072940Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T10:28:42.5116794Z ##[group]Checking out the ref
+2026-12-13T10:28:42.5135926Z [command]/usr/bin/git checkout --progress --force refs/tags/3.0.0-hardened1
+2026-12-13T10:28:42.5436158Z Note: switching to 'refs/tags/3.0.0-hardened1'.
+2026-12-13T10:28:42.5436603Z 
+2026-12-13T10:28:42.5436855Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T10:28:42.5438048Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T10:28:42.5439051Z state without impacting any branches by switching back to a branch.
+2026-12-13T10:28:42.5439675Z 
+2026-12-13T10:28:42.5440093Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T10:28:42.5441058Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T10:28:42.5441818Z 
+2026-12-13T10:28:42.5442074Z   git switch -c <new-branch-name>
+2026-12-13T10:28:42.5442455Z 
+2026-12-13T10:28:42.5442672Z Or undo this operation with:
+2026-12-13T10:28:42.5443012Z 
+2026-12-13T10:28:42.5443198Z   git switch -
+2026-12-13T10:28:42.5443489Z 
+2026-12-13T10:28:42.5443944Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T10:28:42.5444544Z 
+2026-12-13T10:28:42.5444958Z HEAD is now at 5dd2c2e core: i2pd-hardened 61ae5c7c (release 3.0.0.1-hardened1)
+2026-12-13T10:28:42.5451677Z ##[endgroup]
+2026-12-13T10:28:42.5452555Z ##[group]Setting up auth for fetching submodules
+2026-12-13T10:28:42.5459002Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T10:28:42.5513271Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-13T10:28:42.5556554Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-13T10:28:42.5604093Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-355786767@github.com:
+2026-12-13T10:28:42.5645630Z ##[endgroup]
+2026-12-13T10:28:42.5646116Z ##[group]Fetching submodules
+2026-12-13T10:28:42.5650265Z [command]/usr/bin/git submodule sync --recursive
+2026-12-13T10:28:42.5899113Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-13T10:28:42.6143821Z Submodule 'i2pd' (https://github.com/kidulinim/i2pd-hardened.git) registered for path 'binary/jni/i2pd'
+2026-12-13T10:28:42.6170567Z Cloning into '/home/runner/work/i2pd-hardened-android/i2pd-hardened-android/binary/jni/i2pd'...
+2026-12-13T10:28:43.0775991Z Submodule path 'binary/jni/i2pd': checked out '61ae5c7cc219ce6a9c054e3d2808eb3820e1f9eb'
+2026-12-13T10:28:43.0812548Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-13T10:28:43.1070790Z Entering 'binary/jni/i2pd'
+2026-12-13T10:28:43.1129031Z ##[endgroup]
+2026-12-13T10:28:43.1129709Z ##[group]Persisting credentials for submodules
+2026-12-13T10:28:43.1136117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-13T10:28:43.1362968Z Entering 'binary/jni/i2pd'
+2026-12-13T10:28:43.1425316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local 'http.https://github.com/.extraheader' 'AUTHORIZATION: basic ***' && git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-13T10:28:43.1653095Z Entering 'binary/jni/i2pd'
+2026-12-13T10:28:43.1695700Z file:/home/runner/work/i2pd-hardened-android/i2pd-hardened-android/.git/modules/i2pd/config	remote.origin.url
+2026-12-13T10:28:43.1736298Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-13T10:28:43.1956260Z Entering 'binary/jni/i2pd'
+2026-12-13T10:28:43.2008544Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-355786767@github.com:'
+2026-12-13T10:28:43.2227785Z Entering 'binary/jni/i2pd'
+2026-12-13T10:28:43.2278859Z ##[endgroup]
+2026-12-13T10:28:43.2346498Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T10:28:43.2387008Z 5dd2c2eef32938ec531ed551b4a9ee0e93235577
+2026-12-13T10:28:43.2605106Z ##[group]Run url=$(git config -f .gitmodules submodule.i2pd.url)
+2026-12-13T10:28:43.2605633Z [36;1murl=$(git config -f .gitmodules submodule.i2pd.url)[0m
+2026-12-13T10:28:43.2606426Z [36;1mtest "$url" = "https://github.com/kidulinim/i2pd-hardened.git" || { echo "::error::submodule url is $url"; exit 1; }[0m
+2026-12-13T10:28:43.2606984Z [36;1mtest -f binary/jni/i2pd/HARDENED.md[0m
+2026-12-13T10:28:43.2607370Z [36;1mgrep -q 'GetRatchetStaticKey' binary/jni/i2pd/libi2pd/LeaseSet.h[0m
+2026-12-13T10:28:43.2607836Z [36;1mgit -C binary/jni/i2pd log -1 --format='i2pd-hardened core: %H %s'[0m
+2026-12-13T10:28:43.2654986Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:28:43.2655281Z ##[endgroup]
+2026-12-13T10:28:43.2789547Z i2pd-hardened core: 61ae5c7cc219ce6a9c054e3d2808eb3820e1f9eb CI evidence: fetch the job logs with curl; markers without escape sequences
+2026-12-13T10:28:43.2837829Z ##[group]Run v=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+2026-12-13T10:28:43.2838382Z [36;1mv=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)[0m
+2026-12-13T10:28:43.2838938Z [36;1mtest "$v" = "$GITHUB_REF_NAME" || { echo "::error::tag $GITHUB_REF_NAME, versionName $v"; exit 1; }[0m
+2026-12-13T10:28:43.2872701Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:28:43.2872953Z ##[endgroup]
+2026-12-13T10:28:43.3066436Z ##[group]Run actions/setup-java@v5
+2026-12-13T10:28:43.3066782Z with:
+2026-12-13T10:28:43.3066994Z   distribution: temurin
+2026-12-13T10:28:43.3067228Z   java-version: 17
+2026-12-13T10:28:43.3067442Z   java-package: jdk
+2026-12-13T10:28:43.3067667Z   check-latest: false
+2026-12-13T10:28:43.3067886Z   set-default: true
+2026-12-13T10:28:43.3068104Z   verify-signature: false
+2026-12-13T10:28:43.3068338Z   server-id: github
+2026-12-13T10:28:43.3068557Z   server-username: GITHUB_ACTOR
+2026-12-13T10:28:43.3068819Z   server-password: GITHUB_TOKEN
+2026-12-13T10:28:43.3069075Z   overwrite-settings: true
+2026-12-13T10:28:43.3069313Z   job-status: success
+2026-12-13T10:28:43.3072210Z   token: ***
+2026-12-13T10:28:43.3072459Z   show-download-progress: false
+2026-12-13T10:28:43.3072723Z ##[endgroup]
+2026-12-13T10:28:43.4605294Z ##[group]Installed distributions
+2026-12-13T10:28:43.4733067Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-13T10:28:43.4733761Z Setting Java 17.0.21+2 as the default
+2026-12-13T10:28:43.4745134Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-13T10:28:43.4818727Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-13T10:28:43.4819199Z 
+2026-12-13T10:28:43.4819432Z Java configuration:
+2026-12-13T10:28:43.4819902Z   Distribution: temurin
+2026-12-13T10:28:43.4820370Z   Version: 17.0.21+2
+2026-12-13T10:28:43.4821054Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:43.4821820Z 
+2026-12-13T10:28:43.4822316Z ##[endgroup]
+2026-12-13T10:28:43.4856455Z Creating settings.xml with server-id: github
+2026-12-13T10:28:43.4857075Z Writing to /home/runner/.m2/settings.xml
+2026-12-13T10:28:43.4858331Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-13T10:28:43.5047088Z ##[group]Run NDK_VERSION=$(grep '^ndk *=' gradle/libs.versions.toml | cut -d'"' -f2)
+2026-12-13T10:28:43.5048056Z [36;1mNDK_VERSION=$(grep '^ndk *=' gradle/libs.versions.toml | cut -d'"' -f2)[0m
+2026-12-13T10:28:43.5048937Z [36;1mCOMPILE_SDK=$(grep '^compileSdk *=' gradle/libs.versions.toml | cut -d'"' -f2)[0m
+2026-12-13T10:28:43.5049992Z [36;1m$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;$NDK_VERSION" "platforms;android-$COMPILE_SDK.0"[0m
+2026-12-13T10:28:43.5051018Z [36;1mecho "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> $GITHUB_ENV[0m
+2026-12-13T10:28:43.5051850Z [36;1mecho "version=$NDK_VERSION" >> $GITHUB_OUTPUT[0m
+2026-12-13T10:28:43.5107133Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:28:43.5107536Z env:
+2026-12-13T10:28:43.5108037Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:43.5108850Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:43.5109562Z   MAVEN_ARGS: -ntp
+2026-12-13T10:28:43.5110139Z ##[endgroup]
+2026-12-13T10:28:52.8601895Z Loading package information...                                                  
+2026-12-13T10:28:52.9643600Z Loading local repository...                                                     
+2026-12-13T10:28:52.9647198Z [                                       ] 3% Loading local repository...        
+2026-12-13T10:28:54.7796657Z [                                       ] 3% Fetch remote repository...         
+2026-12-13T10:28:55.3130203Z [=                                      ] 3% Fetch remote repository...         
+2026-12-13T10:28:55.3727419Z [=                                      ] 4% Fetch remote repository...         
+2026-12-13T10:28:55.4012260Z [=                                      ] 5% Fetch remote repository...         
+2026-12-13T10:28:55.4399542Z [==                                     ] 5% Fetch remote repository...         
+2026-12-13T10:28:55.5037970Z [==                                     ] 6% Fetch remote repository...         
+2026-12-13T10:28:55.6722788Z [==                                     ] 7% Fetch remote repository...         
+2026-12-13T10:28:55.6724065Z [==                                     ] 7% Computing updates...               
+2026-12-13T10:28:55.6856159Z [===                                    ] 8% Computing updates...               
+2026-12-13T10:28:55.6909945Z [===                                    ] 10% Computing updates...              
+2026-12-13T10:28:55.6910863Z [=======================================] 100% Computing updates...             
+2026-12-13T10:28:55.6911847Z 
+2026-12-13T10:28:55.8018244Z ##[group]Run actions/cache@v4
+2026-12-13T10:28:55.8018532Z with:
+2026-12-13T10:28:55.8018719Z   path: binary/jni/deps
+2026-12-13T10:28:55.8019161Z   key: native-deps-arm64-29.0.14206865-702d4f824d04762f5640ddd07e141637ae714bc9c02b43d225d27f97723ad75e
+2026-12-13T10:28:55.8019646Z   enableCrossOsArchive: false
+2026-12-13T10:28:55.8019888Z   fail-on-cache-miss: false
+2026-12-13T10:28:55.8020107Z   lookup-only: false
+2026-12-13T10:28:55.8020319Z   save-always: false
+2026-12-13T10:28:55.8020510Z env:
+2026-12-13T10:28:55.8020786Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:55.8021255Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:55.8021850Z   MAVEN_ARGS: -ntp
+2026-12-13T10:28:55.8022128Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:28:55.8022439Z ##[endgroup]
+2026-12-13T10:28:55.9094436Z (node:2683) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T10:28:55.9095200Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T10:28:55.9948643Z Cache hit for: native-deps-arm64-29.0.14206865-702d4f824d04762f5640ddd07e141637ae714bc9c02b43d225d27f97723ad75e
+2026-12-13T10:28:56.0045496Z (node:2683) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T10:28:57.0427453Z Received 239075328 of 311326656 (76.8%), 228.0 MBs/sec
+2026-12-13T10:28:57.3164169Z Received 311326656 of 311326656 (100.0%), 233.0 MBs/sec
+2026-12-13T10:28:57.3167430Z Cache Size: ~297 MB (311326656 B)
+2026-12-13T10:28:57.3281194Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ddc716ec-4f7c-4db0-8701-ea6795ae0260/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:28:58.7925244Z Cache restored successfully
+2026-12-13T10:28:58.8247003Z Cache restored from key: native-deps-arm64-29.0.14206865-702d4f824d04762f5640ddd07e141637ae714bc9c02b43d225d27f97723ad75e
+2026-12-13T10:28:58.8420632Z ##[group]Run binary/jni/fetch_deps.sh
+2026-12-13T10:28:58.8421007Z [36;1mbinary/jni/fetch_deps.sh[0m
+2026-12-13T10:28:58.8421554Z [36;1mbinary/jni/build_openssl.sh arm64[0m
+2026-12-13T10:28:58.8464987Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:28:58.8465430Z env:
+2026-12-13T10:28:58.8465761Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:58.8466298Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:58.8466704Z   MAVEN_ARGS: -ntp
+2026-12-13T10:28:58.8467014Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:28:58.8467367Z ##[endgroup]
+2026-12-13T10:28:58.8587398Z Boost 1.89.0 is ready
+2026-12-13T10:28:58.8599445Z OpenSSL 3.5.9 is ready
+2026-12-13T10:28:58.8611773Z miniupnpc 2.3.3 is ready
+2026-12-13T10:28:58.9678704Z rm -f apps/libapps.a libcrypto.a libssl.a providers/libcommon.a providers/libdefault.a providers/liblegacy.a providers/libtemplate.a
+2026-12-13T10:28:58.9748707Z rm -f *.ld
+2026-12-13T10:28:58.9773073Z rm -f doc/html/man1/CA.pl.html doc/html/man1/openssl-asn1parse.html doc/html/man1/openssl-ca.html doc/html/man1/openssl-ciphers.html doc/html/man1/openssl-cmds.html doc/html/man1/openssl-cmp.html doc/html/man1/openssl-cms.html doc/html/man1/openssl-crl.html doc/html/man1/openssl-crl2pkcs7.html doc/html/man1/openssl-dgst.html doc/html/man1/openssl-dhparam.html doc/html/man1/openssl-dsa.html doc/html/man1/openssl-dsaparam.html doc/html/man1/openssl-ec.html doc/html/man1/openssl-ecparam.html doc/html/man1/openssl-enc.html doc/html/man1/openssl-engine.html doc/html/man1/openssl-errstr.html doc/html/man1/openssl-fipsinstall.html doc/html/man1/openssl-format-options.html doc/html/man1/openssl-gendsa.html doc/html/man1/openssl-genpkey.html doc/html/man1/openssl-genrsa.html doc/html/man1/openssl-info.html doc/html/man1/openssl-kdf.html doc/html/man1/openssl-list.html doc/html/man1/openssl-mac.html doc/html/man1/openssl-namedisplay-options.html doc/html/man1/openssl-nseq.html doc/html/man1/openssl-ocsp.html doc/html/man1/openssl-passphrase-options.html doc/html/man1/openssl-passwd.html doc/html/man1/openssl-pkcs12.html doc/html/man1/openssl-pkcs7.html doc/html/man1/openssl-pkcs8.html doc/html/man1/openssl-pkey.html doc/html/man1/openssl-pkeyparam.html doc/html/man1/openssl-pkeyutl.html doc/html/man1/openssl-prime.html doc/html/man1/openssl-rand.html doc/html/man1/openssl-rehash.html doc/html/man1/openssl-req.html doc/html/man1/openssl-rsa.html doc/html/man1/openssl-rsautl.html doc/html/man1/openssl-s_client.html doc/html/man1/openssl-s_server.html doc/html/man1/openssl-s_time.html doc/html/man1/openssl-sess_id.html doc/html/man1/openssl-skeyutl.html doc/html/man1/openssl-smime.html doc/html/man1/openssl-speed.html doc/html/man1/openssl-spkac.html doc/html/man1/openssl-srp.html doc/html/man1/openssl-storeutl.html doc/html/man1/openssl-ts.html doc/html/man1/openssl-verification-options.html doc/html/man1/openssl-verify.html doc/html/man1/openssl-version.html doc/html/man1/openssl-x509.html doc/html/man1/openssl.html doc/html/man1/tsget.html
+2026-12-13T10:28:58.9919846Z rm -f doc/html/man3/ADMISSIONS.html doc/html/man3/ASN1_EXTERN_FUNCS.html doc/html/man3/ASN1_INTEGER_get_int64.html doc/html/man3/ASN1_INTEGER_new.html doc/html/man3/ASN1_ITEM_lookup.html doc/html/man3/ASN1_OBJECT_new.html doc/html/man3/ASN1_STRING_TABLE_add.html doc/html/man3/ASN1_STRING_length.html doc/html/man3/ASN1_STRING_new.html doc/html/man3/ASN1_STRING_print_ex.html doc/html/man3/ASN1_TIME_set.html doc/html/man3/ASN1_TYPE_get.html doc/html/man3/ASN1_aux_cb.html doc/html/man3/ASN1_generate_nconf.html doc/html/man3/ASN1_item_d2i_bio.html doc/html/man3/ASN1_item_new.html doc/html/man3/ASN1_item_sign.html doc/html/man3/ASYNC_WAIT_CTX_new.html doc/html/man3/ASYNC_start_job.html doc/html/man3/BF_encrypt.html doc/html/man3/BIO_ADDR.html doc/html/man3/BIO_ADDRINFO.html doc/html/man3/BIO_connect.html doc/html/man3/BIO_ctrl.html doc/html/man3/BIO_f_base64.html doc/html/man3/BIO_f_buffer.html doc/html/man3/BIO_f_cipher.html doc/html/man3/BIO_f_md.html doc/html/man3/BIO_f_null.html doc/html/man3/BIO_f_prefix.html doc/html/man3/BIO_f_readbuffer.html doc/html/man3/BIO_f_ssl.html doc/html/man3/BIO_find_type.html doc/html/man3/BIO_get_data.html doc/html/man3/BIO_get_ex_new_index.html doc/html/man3/BIO_get_rpoll_descriptor.html doc/html/man3/BIO_meth_new.html doc/html/man3/BIO_new.html doc/html/man3/BIO_new_CMS.html doc/html/man3/BIO_parse_hostserv.html doc/html/man3/BIO_printf.html doc/html/man3/BIO_push.html doc/html/man3/BIO_read.html doc/html/man3/BIO_s_accept.html doc/html/man3/BIO_s_bio.html doc/html/man3/BIO_s_connect.html doc/html/man3/BIO_s_core.html doc/html/man3/BIO_s_datagram.html doc/html/man3/BIO_s_dgram_pair.html doc/html/man3/BIO_s_fd.html doc/html/man3/BIO_s_file.html doc/html/man3/BIO_s_mem.html doc/html/man3/BIO_s_null.html doc/html/man3/BIO_s_socket.html doc/html/man3/BIO_sendmmsg.html doc/html/man3/BIO_set_callback.html doc/html/man3/BIO_set_flags.html doc/html/man3/BIO_should_retry.html doc/html/man3/BIO_socket_wait.html doc/html/man3/BN_BLINDING_new.html doc/html/man3/BN_CTX_new.html doc/html/man3/BN_CTX_start.html doc/html/man3/BN_add.html doc/html/man3/BN_add_word.html doc/html/man3/BN_bn2bin.html doc/html/man3/BN_cmp.html doc/html/man3/BN_copy.html doc/html/man3/BN_generate_prime.html doc/html/man3/BN_mod_exp_mont.html doc/html/man3/BN_mod_inverse.html doc/html/man3/BN_mod_mul_montgomery.html doc/html/man3/BN_mod_mul_reciprocal.html doc/html/man3/BN_new.html doc/html/man3/BN_num_bytes.html doc/html/man3/BN_rand.html doc/html/man3/BN_security_bits.html doc/html/man3/BN_set_bit.html doc/html/man3/BN_swap.html doc/html/man3/BN_zero.html doc/html/man3/BUF_MEM_new.html doc/html/man3/CMAC_CTX.html doc/html/man3/CMS_EncryptedData_decrypt.html doc/html/man3/CMS_EncryptedData_encrypt.html doc/html/man3/CMS_EncryptedData_set1_key.html doc/html/man3/CMS_EnvelopedData_create.html doc/html/man3/CMS_add0_cert.html doc/html/man3/CMS_add1_recipient_cert.html doc/html/man3/CMS_add1_signer.html doc/html/man3/CMS_compress.html doc/html/man3/CMS_data_create.html doc/html/man3/CMS_decrypt.html doc/html/man3/CMS_digest_create.html doc/html/man3/CMS_encrypt.html doc/html/man3/CMS_final.html doc/html/man3/CMS_get0_RecipientInfos.html doc/html/man3/CMS_get0_SignerInfos.html doc/html/man3/CMS_get0_type.html doc/html/man3/CMS_get1_ReceiptRequest.html doc/html/man3/CMS_sign.html doc/html/man3/CMS_sign_receipt.html doc/html/man3/CMS_signed_get_attr.html doc/html/man3/CMS_uncompress.html doc/html/man3/CMS_verify.html doc/html/man3/CMS_verify_receipt.html doc/html/man3/COMP_CTX_new.html doc/html/man3/CONF_modules_free.html doc/html/man3/CONF_modules_load_file.html doc/html/man3/CRYPTO_THREAD_run_once.html doc/html/man3/CRYPTO_get_ex_new_index.html doc/html/man3/CRYPTO_memcmp.html doc/html/man3/CTLOG_STORE_get0_log_by_id.html doc/html/man3/CTLOG_STORE_new.html doc/html/man3/CTLOG_new.html doc/html/man3/CT_POLICY_EVAL_CTX_new.html doc/html/man3/DEFINE_STACK_OF.html doc/html/man3/DES_random_key.html doc/html/man3/DH_generate_key.html doc/html/man3/DH_generate_parameters.html doc/html/man3/DH_get0_pqg.html doc/html/man3/DH_get_1024_160.html doc/html/man3/DH_meth_new.html doc/html/man3/DH_new.html doc/html/man3/DH_new_by_nid.html doc/html/man3/DH_set_method.html doc/html/man3/DH_size.html doc/html/man3/DSA_SIG_new.html doc/html/man3/DSA_do_sign.html doc/html/man3/DSA_dup_DH.html doc/html/man3/DSA_generate_key.html doc/html/man3/DSA_generate_parameters.html doc/html/man3/DSA_get0_pqg.html doc/html/man3/DSA_meth_new.html doc/html/man3/DSA_new.html doc/html/man3/DSA_set_method.html doc/html/man3/DSA_sign.html doc/html/man3/DSA_size.html doc/html/man3/DTLS_get_data_mtu.html doc/html/man3/DTLS_set_timer_cb.html doc/html/man3/DTLSv1_get_timeout.html doc/html/man3/DTLSv1_handle_timeout.html doc/html/man3/DTLSv1_listen.html doc/html/man3/ECDSA_SIG_new.html doc/html/man3/ECDSA_sign.html doc/html/man3/ECPKParameters_print.html doc/html/man3/EC_GFp_simple_method.html doc/html/man3/EC_GROUP_copy.html doc/html/man3/EC_GROUP_new.html doc/html/man3/EC_KEY_get_enc_flags.html doc/html/man3/EC_KEY_new.html doc/html/man3/EC_POINT_add.html doc/html/man3/EC_POINT_new.html doc/html/man3/ENGINE_add.html doc/html/man3/ERR_GET_LIB.html doc/html/man3/ERR_clear_error.html doc/html/man3/ERR_error_string.html doc/html/man3/ERR_get_error.html doc/html/man3/ERR_load_crypto_strings.html doc/html/man3/ERR_load_strings.html doc/html/man3/ERR_new.html doc/html/man3/ERR_print_errors.html doc/html/man3/ERR_put_error.html doc/html/man3/ERR_remove_state.html doc/html/man3/ERR_set_mark.html doc/html/man3/EVP_ASYM_CIPHER_free.html doc/html/man3/EVP_BytesToKey.html doc/html/man3/EVP_CIPHER_CTX_get_app_data.html doc/html/man3/EVP_CIPHER_CTX_get_cipher_data.html doc/html/man3/EVP_CIPHER_CTX_get_original_iv.html doc/html/man3/EVP_CIPHER_meth_new.html doc/html/man3/EVP_DigestInit.html doc/html/man3/EVP_DigestSignInit.html doc/html/man3/EVP_DigestVerifyInit.html doc/html/man3/EVP_EncodeInit.html doc/html/man3/EVP_EncryptInit.html doc/html/man3/EVP_KDF.html doc/html/man3/EVP_KEM_free.html doc/html/man3/EVP_KEYEXCH_free.html doc/html/man3/EVP_KEYMGMT.html doc/html/man3/EVP_MAC.html doc/html/man3/EVP_MD_meth_new.html doc/html/man3/EVP_OpenInit.html doc/html/man3/EVP_PBE_CipherInit.html doc/html/man3/EVP_PKEY2PKCS8.html doc/html/man3/EVP_PKEY_ASN1_METHOD.html doc/html/man3/EVP_PKEY_CTX_ctrl.html doc/html/man3/EVP_PKEY_CTX_get0_libctx.html doc/html/man3/EVP_PKEY_CTX_get0_pkey.html doc/html/man3/EVP_PKEY_CTX_get_algor.html doc/html/man3/EVP_PKEY_CTX_new.html doc/html/man3/EVP_PKEY_CTX_set1_pbe_pass.html doc/html/man3/EVP_PKEY_CTX_set_hkdf_md.html doc/html/man3/EVP_PKEY_CTX_set_params.html doc/html/man3/EVP_PKEY_CTX_set_rsa_pss_keygen_md.html doc/html/man3/EVP_PKEY_CTX_set_scrypt_N.html doc/html/man3/EVP_PKEY_CTX_set_tls1_prf_md.html doc/html/man3/EVP_PKEY_asn1_get_count.html doc/html/man3/EVP_PKEY_check.html doc/html/man3/EVP_PKEY_copy_parameters.html doc/html/man3/EVP_PKEY_decapsulate.html doc/html/man3/EVP_PKEY_decrypt.html doc/html/man3/EVP_PKEY_derive.html doc/html/man3/EVP_PKEY_digestsign_supports_digest.html doc/html/man3/EVP_PKEY_encapsulate.html doc/html/man3/EVP_PKEY_encrypt.html doc/html/man3/EVP_PKEY_fromdata.html doc/html/man3/EVP_PKEY_get_attr.html doc/html/man3/EVP_PKEY_get_default_digest_nid.html doc/html/man3/EVP_PKEY_get_field_type.html doc/html/man3/EVP_PKEY_get_group_name.html doc/html/man3/EVP_PKEY_get_size.html doc/html/man3/EVP_PKEY_gettable_params.html doc/html/man3/EVP_PKEY_is_a.html doc/html/man3/EVP_PKEY_keygen.html doc/html/man3/EVP_PKEY_meth_get_count.html doc/html/man3/EVP_PKEY_meth_new.html doc/html/man3/EVP_PKEY_new.html doc/html/man3/EVP_PKEY_print_private.html doc/html/man3/EVP_PKEY_set1_RSA.html doc/html/man3/EVP_PKEY_set1_encoded_public_key.html doc/html/man3/EVP_PKEY_set_type.html doc/html/man3/EVP_PKEY_settable_params.html doc/html/man3/EVP_PKEY_sign.html doc/html/man3/EVP_PKEY_todata.html doc/html/man3/EVP_PKEY_verify.html doc/html/man3/EVP_PKEY_verify_recover.html doc/html/man3/EVP_RAND.html doc/html/man3/EVP_SIGNATURE.html doc/html/man3/EVP_SKEY.html doc/html/man3/EVP_SKEYMGMT.html doc/html/man3/EVP_SealInit.html doc/html/man3/EVP_SignInit.html doc/html/man3/EVP_VerifyInit.html doc/html/man3/EVP_aes_128_gcm.html doc/html/man3/EVP_aria_128_gcm.html doc/html/man3/EVP_bf_cbc.html doc/html/man3/EVP_blake2b512.html doc/html/man3/EVP_camellia_128_ecb.html doc/html/man3/EVP_cast5_cbc.html doc/html/man3/EVP_chacha20.html doc/html/man3/EVP_des_cbc.html doc/html/man3/EVP_desx_cbc.html doc/html/man3/EVP_idea_cbc.html doc/html/man3/EVP_md2.html doc/html/man3/EVP_md4.html doc/html/man3/EVP_md5.html doc/html/man3/EVP_mdc2.html doc/html/man3/EVP_rc2_cbc.html doc/html/man3/EVP_rc4.html doc/html/man3/EVP_rc5_32_12_16_cbc.html doc/html/man3/EVP_ripemd160.html doc/html/man3/EVP_seed_cbc.html doc/html/man3/EVP_set_default_properties.html doc/html/man3/EVP_sha1.html doc/html/man3/EVP_sha224.html doc/html/man3/EVP_sha3_224.html doc/html/man3/EVP_sm3.html doc/html/man3/EVP_sm4_cbc.html doc/html/man3/EVP_whirlpool.html doc/html/man3/GENERAL_NAME.html doc/html/man3/HMAC.html doc/html/man3/MD5.html doc/html/man3/MDC2_Init.html doc/html/man3/NAME_CONSTRAINTS_check.html doc/html/man3/NCONF_new_ex.html doc/html/man3/OBJ_nid2obj.html doc/html/man3/OCSP_REQUEST_new.html doc/html/man3/OCSP_cert_to_id.html doc/html/man3/OCSP_request_add1_nonce.html doc/html/man3/OCSP_resp_find_status.html doc/html/man3/OCSP_response_status.html doc/html/man3/OCSP_sendreq_new.html doc/html/man3/OPENSSL_Applink.html doc/html/man3/OPENSSL_FILE.html doc/html/man3/OPENSSL_LH_COMPFUNC.html doc/html/man3/OPENSSL_LH_stats.html doc/html/man3/OPENSSL_armcap.html doc/html/man3/OPENSSL_config.html doc/html/man3/OPENSSL_fork_prepare.html doc/html/man3/OPENSSL_gmtime.html doc/html/man3/OPENSSL_hexchar2int.html doc/html/man3/OPENSSL_ia32cap.html doc/html/man3/OPENSSL_init_crypto.html doc/html/man3/OPENSSL_init_ssl.html doc/html/man3/OPENSSL_instrument_bus.html doc/html/man3/OPENSSL_load_builtin_modules.html doc/html/man3/OPENSSL_load_u16_le.html doc/html/man3/OPENSSL_malloc.html doc/html/man3/OPENSSL_ppccap.html doc/html/man3/OPENSSL_riscvcap.html doc/html/man3/OPENSSL_s390xcap.html doc/html/man3/OPENSSL_secure_malloc.html doc/html/man3/OPENSSL_strcasecmp.html doc/html/man3/OSSL_ALGORITHM.html doc/html/man3/OSSL_CALLBACK.html doc/html/man3/OSSL_CMP_ATAV_set0.html doc/html/man3/OSSL_CMP_CTX_new.html doc/html/man3/OSSL_CMP_HDR_get0_transactionID.html doc/html/man3/OSSL_CMP_ITAV_new_caCerts.html doc/html/man3/OSSL_CMP_ITAV_set0.html doc/html/man3/OSSL_CMP_MSG_get0_header.html doc/html/man3/OSSL_CMP_MSG_http_perform.html doc/html/man3/OSSL_CMP_SRV_CTX_new.html doc/html/man3/OSSL_CMP_STATUSINFO_new.html doc/html/man3/OSSL_CMP_exec_certreq.html doc/html/man3/OSSL_CMP_log_open.html doc/html/man3/OSSL_CMP_validate_msg.html doc/html/man3/OSSL_CORE_MAKE_FUNC.html doc/html/man3/OSSL_CRMF_MSG_get0_tmpl.html doc/html/man3/OSSL_CRMF_MSG_set0_validity.html doc/html/man3/OSSL_CRMF_MSG_set1_regCtrl_regToken.html doc/html/man3/OSSL_CRMF_MSG_set1_regInfo_certReq.html doc/html/man3/OSSL_CRMF_pbmp_new.html doc/html/man3/OSSL_DECODER.html doc/html/man3/OSSL_DECODER_CTX.html doc/html/man3/OSSL_DECODER_CTX_new_for_pkey.html doc/html/man3/OSSL_DECODER_from_bio.html doc/html/man3/OSSL_DISPATCH.html doc/html/man3/OSSL_ENCODER.html doc/html/man3/OSSL_ENCODER_CTX.html doc/html/man3/OSSL_ENCODER_CTX_new_for_pkey.html doc/html/man3/OSSL_ENCODER_to_bio.html doc/html/man3/OSSL_ERR_STATE_save.html doc/html/man3/OSSL_ESS_check_signing_certs.html doc/html/man3/OSSL_GENERAL_NAMES_print.html doc/html/man3/OSSL_HPKE_CTX_new.html doc/html/man3/OSSL_HTTP_REQ_CTX.html doc/html/man3/OSSL_HTTP_parse_url.html doc/html/man3/OSSL_HTTP_transfer.html doc/html/man3/OSSL_IETF_ATTR_SYNTAX.html doc/html/man3/OSSL_IETF_ATTR_SYNTAX_print.html doc/html/man3/OSSL_INDICATOR_set_callback.html doc/html/man3/OSSL_ITEM.html doc/html/man3/OSSL_LIB_CTX.html doc/html/man3/OSSL_LIB_CTX_set_conf_diagnostics.html doc/html/man3/OSSL_PARAM.html doc/html/man3/OSSL_PARAM_BLD.html doc/html/man3/OSSL_PARAM_allocate_from_text.html doc/html/man3/OSSL_PARAM_dup.html doc/html/man3/OSSL_PARAM_int.html doc/html/man3/OSSL_PARAM_print_to_bio.html doc/html/man3/OSSL_PROVIDER.html doc/html/man3/OSSL_QUIC_client_method.html doc/html/man3/OSSL_SELF_TEST_new.html doc/html/man3/OSSL_SELF_TEST_set_callback.html doc/html/man3/OSSL_STORE_INFO.html doc/html/man3/OSSL_STORE_LOADER.html doc/html/man3/OSSL_STORE_SEARCH.html doc/html/man3/OSSL_STORE_attach.html doc/html/man3/OSSL_STORE_expect.html doc/html/man3/OSSL_STORE_open.html doc/html/man3/OSSL_sleep.html doc/html/man3/OSSL_trace_enabled.html doc/html/man3/OSSL_trace_get_category_num.html doc/html/man3/OSSL_trace_set_channel.html doc/html/man3/OpenSSL_add_all_algorithms.html doc/html/man3/OpenSSL_version.html doc/html/man3/PBMAC1_get1_pbkdf2_param.html doc/html/man3/PEM_X509_INFO_read_bio_ex.html doc/html/man3/PEM_bytes_read_bio.html doc/html/man3/PEM_read.html doc/html/man3/PEM_read_CMS.html doc/html/man3/PEM_read_bio_PrivateKey.html doc/html/man3/PEM_read_bio_ex.html doc/html/man3/PEM_write_bio_CMS_stream.html doc/html/man3/PEM_write_bio_PKCS7_stream.html doc/html/man3/PKCS12_PBE_keyivgen.html doc/html/man3/PKCS12_SAFEBAG_create_cert.html doc/html/man3/PKCS12_SAFEBAG_get0_attrs.html doc/html/man3/PKCS12_SAFEBAG_get1_cert.html doc/html/man3/PKCS12_SAFEBAG_set0_attrs.html doc/html/man3/PKCS12_add1_attr_by_NID.html doc/html/man3/PKCS12_add_CSPName_asc.html doc/html/man3/PKCS12_add_cert.html doc/html/man3/PKCS12_add_friendlyname_asc.html doc/html/man3/PKCS12_add_localkeyid.html doc/html/man3/PKCS12_add_safe.html doc/html/man3/PKCS12_create.html doc/html/man3/PKCS12_decrypt_skey.html doc/html/man3/PKCS12_gen_mac.html doc/html/man3/PKCS12_get_friendlyname.html doc/html/man3/PKCS12_init.html doc/html/man3/PKCS12_item_decrypt_d2i.html doc/html/man3/PKCS12_key_gen_utf8_ex.html doc/html/man3/PKCS12_newpass.html doc/html/man3/PKCS12_pack_p7encdata.html doc/html/man3/PKCS12_parse.html doc/html/man3/PKCS5_PBE_keyivgen.html doc/html/man3/PKCS5_PBKDF2_HMAC.html doc/html/man3/PKCS7_decrypt.html doc/html/man3/PKCS7_encrypt.html doc/html/man3/PKCS7_get_octet_string.html doc/html/man3/PKCS7_sign.html doc/html/man3/PKCS7_sign_add_signer.html doc/html/man3/PKCS7_type_is_other.html doc/html/man3/PKCS7_verify.html doc/html/man3/PKCS8_encrypt.html doc/html/man3/PKCS8_pkey_add1_attr.html doc/html/man3/RAND_add.html doc/html/man3/RAND_bytes.html doc/html/man3/RAND_cleanup.html doc/html/man3/RAND_egd.html doc/html/man3/RAND_get0_primary.html doc/html/man3/RAND_load_file.html doc/html/man3/RAND_set_DRBG_type.html doc/html/man3/RAND_set_rand_method.html doc/html/man3/RC4_set_key.html doc/html/man3/RIPEMD160_Init.html doc/html/man3/RSA_blinding_on.html doc/html/man3/RSA_check_key.html doc/html/man3/RSA_generate_key.html doc/html/man3/RSA_get0_key.html doc/html/man3/RSA_meth_new.html doc/html/man3/RSA_new.html doc/html/man3/RSA_padding_add_PKCS1_type_1.html doc/html/man3/RSA_print.html doc/html/man3/RSA_private_encrypt.html doc/html/man3/RSA_public_encrypt.html doc/html/man3/RSA_set_method.html doc/html/man3/RSA_sign.html doc/html/man3/RSA_sign_ASN1_OCTET_STRING.html doc/html/man3/RSA_size.html doc/html/man3/SCT_new.html doc/html/man3/SCT_print.html doc/html/man3/SCT_validate.html doc/html/man3/SHA256_Init.html doc/html/man3/SMIME_read_ASN1.html doc/html/man3/SMIME_read_CMS.html doc/html/man3/SMIME_read_PKCS7.html doc/html/man3/SMIME_write_ASN1.html doc/html/man3/SMIME_write_CMS.html doc/html/man3/SMIME_write_PKCS7.html doc/html/man3/SRP_Calc_B.html doc/html/man3/SRP_VBASE_new.html doc/html/man3/SRP_create_verifier.html doc/html/man3/SRP_user_pwd_new.html doc/html/man3/SSL_CIPHER_get_name.html doc/html/man3/SSL_COMP_add_compression_method.html doc/html/man3/SSL_CONF_CTX_new.html doc/html/man3/SSL_CONF_CTX_set1_prefix.html doc/html/man3/SSL_CONF_CTX_set_flags.html doc/html/man3/SSL_CONF_CTX_set_ssl_ctx.html doc/html/man3/SSL_CONF_cmd.html doc/html/man3/SSL_CONF_cmd_argv.html doc/html/man3/SSL_CTX_add1_chain_cert.html doc/html/man3/SSL_CTX_add_extra_chain_cert.html doc/html/man3/SSL_CTX_add_session.html doc/html/man3/SSL_CTX_config.html doc/html/man3/SSL_CTX_ctrl.html doc/html/man3/SSL_CTX_dane_enable.html doc/html/man3/SSL_CTX_flush_sessions.html doc/html/man3/SSL_CTX_free.html doc/html/man3/SSL_CTX_get0_param.html doc/html/man3/SSL_CTX_get_verify_mode.html doc/html/man3/SSL_CTX_has_client_custom_ext.html doc/html/man3/SSL_CTX_load_verify_locations.html doc/html/man3/SSL_CTX_new.html doc/html/man3/SSL_CTX_sess_number.html doc/html/man3/SSL_CTX_sess_set_cache_size.html doc/html/man3/SSL_CTX_sess_set_get_cb.html doc/html/man3/SSL_CTX_sessions.html doc/html/man3/SSL_CTX_set0_CA_list.html doc/html/man3/SSL_CTX_set1_cert_comp_preference.html doc/html/man3/SSL_CTX_set1_curves.html doc/html/man3/SSL_CTX_set1_sigalgs.html doc/html/man3/SSL_CTX_set1_verify_cert_store.html doc/html/man3/SSL_CTX_set_alpn_select_cb.html doc/html/man3/SSL_CTX_set_cert_cb.html doc/html/man3/SSL_CTX_set_cert_store.html doc/html/man3/SSL_CTX_set_cert_verify_callback.html doc/html/man3/SSL_CTX_set_cipher_list.html doc/html/man3/SSL_CTX_set_client_cert_cb.html doc/html/man3/SSL_CTX_set_client_hello_cb.html doc/html/man3/SSL_CTX_set_ct_validation_callback.html doc/html/man3/SSL_CTX_set_ctlog_list_file.html doc/html/man3/SSL_CTX_set_default_passwd_cb.html doc/html/man3/SSL_CTX_set_domain_flags.html doc/html/man3/SSL_CTX_set_generate_session_id.html doc/html/man3/SSL_CTX_set_info_callback.html doc/html/man3/SSL_CTX_set_keylog_callback.html doc/html/man3/SSL_CTX_set_max_cert_list.html doc/html/man3/SSL_CTX_set_min_proto_version.html doc/html/man3/SSL_CTX_set_mode.html doc/html/man3/SSL_CTX_set_msg_callback.html doc/html/man3/SSL_CTX_set_new_pending_conn_cb.html doc/html/man3/SSL_CTX_set_num_tickets.html doc/html/man3/SSL_CTX_set_options.html doc/html/man3/SSL_CTX_set_psk_client_callback.html doc/html/man3/SSL_CTX_set_quiet_shutdown.html doc/html/man3/SSL_CTX_set_read_ahead.html doc/html/man3/SSL_CTX_set_record_padding_callback.html doc/html/man3/SSL_CTX_set_security_level.html doc/html/man3/SSL_CTX_set_session_cache_mode.html doc/html/man3/SSL_CTX_set_session_id_context.html doc/html/man3/SSL_CTX_set_session_ticket_cb.html doc/html/man3/SSL_CTX_set_split_send_fragment.html doc/html/man3/SSL_CTX_set_srp_password.html doc/html/man3/SSL_CTX_set_ssl_version.html doc/html/man3/SSL_CTX_set_stateless_cookie_generate_cb.html doc/html/man3/SSL_CTX_set_timeout.html doc/html/man3/SSL_CTX_set_tlsext_servername_callback.html doc/html/man3/SSL_CTX_set_tlsext_status_cb.html doc/html/man3/SSL_CTX_set_tlsext_ticket_key_cb.html doc/html/man3/SSL_CTX_set_tlsext_use_srtp.html doc/html/man3/SSL_CTX_set_tmp_dh_callback.html doc/html/man3/SSL_CTX_set_tmp_ecdh.html doc/html/man3/SSL_CTX_set_verify.html doc/html/man3/SSL_CTX_use_certificate.html doc/html/man3/SSL_CTX_use_psk_identity_hint.html doc/html/man3/SSL_CTX_use_serverinfo.html doc/html/man3/SSL_SESSION_free.html doc/html/man3/SSL_SESSION_get0_cipher.html doc/html/man3/SSL_SESSION_get0_hostname.html doc/html/man3/SSL_SESSION_get0_id_context.html doc/html/man3/SSL_SESSION_get0_peer.html doc/html/man3/SSL_SESSION_get_compress_id.html doc/html/man3/SSL_SESSION_get_protocol_version.html doc/html/man3/SSL_SESSION_get_time.html doc/html/man3/SSL_SESSION_has_ticket.html doc/html/man3/SSL_SESSION_is_resumable.html doc/html/man3/SSL_SESSION_print.html doc/html/man3/SSL_SESSION_set1_id.html doc/html/man3/SSL_accept.html doc/html/man3/SSL_accept_stream.html doc/html/man3/SSL_alert_type_string.html doc/html/man3/SSL_alloc_buffers.html doc/html/man3/SSL_check_chain.html doc/html/man3/SSL_clear.html doc/html/man3/SSL_connect.html doc/html/man3/SSL_do_handshake.html doc/html/man3/SSL_export_keying_material.html doc/html/man3/SSL_extension_supported.html doc/html/man3/SSL_free.html doc/html/man3/SSL_get0_connection.html doc/html/man3/SSL_get0_group_name.html doc/html/man3/SSL_get0_peer_rpk.html doc/html/man3/SSL_get0_peer_scts.html doc/html/man3/SSL_get1_builtin_sigalgs.html doc/html/man3/SSL_get_SSL_CTX.html doc/html/man3/SSL_get_all_async_fds.html doc/html/man3/SSL_get_certificate.html doc/html/man3/SSL_get_ciphers.html doc/html/man3/SSL_get_client_random.html doc/html/man3/SSL_get_conn_close_info.html doc/html/man3/SSL_get_current_cipher.html doc/html/man3/SSL_get_default_timeout.html doc/html/man3/SSL_get_error.html doc/html/man3/SSL_get_event_timeout.html doc/html/man3/SSL_get_extms_support.html doc/html/man3/SSL_get_fd.html doc/html/man3/SSL_get_handshake_rtt.html doc/html/man3/SSL_get_peer_cert_chain.html doc/html/man3/SSL_get_peer_certificate.html doc/html/man3/SSL_get_peer_signature_nid.html doc/html/man3/SSL_get_peer_tmp_key.html doc/html/man3/SSL_get_psk_identity.html doc/html/man3/SSL_get_rbio.html doc/html/man3/SSL_get_rpoll_descriptor.html doc/html/man3/SSL_get_session.html doc/html/man3/SSL_get_shared_sigalgs.html doc/html/man3/SSL_get_stream_id.html doc/html/man3/SSL_get_stream_read_state.html doc/html/man3/SSL_get_value_uint.html doc/html/man3/SSL_get_verify_result.html doc/html/man3/SSL_get_version.html doc/html/man3/SSL_group_to_name.html doc/html/man3/SSL_handle_events.html doc/html/man3/SSL_in_init.html doc/html/man3/SSL_inject_net_dgram.html doc/html/man3/SSL_key_update.html doc/html/man3/SSL_library_init.html doc/html/man3/SSL_load_client_CA_file.html doc/html/man3/SSL_new.html doc/html/man3/SSL_new_domain.html doc/html/man3/SSL_new_listener.html doc/html/man3/SSL_new_stream.html doc/html/man3/SSL_pending.html doc/html/man3/SSL_poll.html doc/html/man3/SSL_read.html doc/html/man3/SSL_read_early_data.html doc/html/man3/SSL_rstate_string.html doc/html/man3/SSL_session_reused.html doc/html/man3/SSL_set1_host.html doc/html/man3/SSL_set1_initial_peer_addr.html doc/html/man3/SSL_set1_server_cert_type.html doc/html/man3/SSL_set_async_callback.html doc/html/man3/SSL_set_bio.html doc/html/man3/SSL_set_blocking_mode.html doc/html/man3/SSL_set_connect_state.html doc/html/man3/SSL_set_default_stream_mode.html doc/html/man3/SSL_set_fd.html doc/html/man3/SSL_set_incoming_stream_policy.html doc/html/man3/SSL_set_quic_tls_cbs.html doc/html/man3/SSL_set_retry_verify.html doc/html/man3/SSL_set_session.html doc/html/man3/SSL_set_session_secret_cb.html doc/html/man3/SSL_set_shutdown.html doc/html/man3/SSL_set_verify_result.html doc/html/man3/SSL_shutdown.html doc/html/man3/SSL_state_string.html doc/html/man3/SSL_stream_conclude.html doc/html/man3/SSL_stream_reset.html doc/html/man3/SSL_want.html doc/html/man3/SSL_write.html doc/html/man3/TS_RESP_CTX_new.html doc/html/man3/TS_VERIFY_CTX.html doc/html/man3/UI_STRING.html doc/html/man3/UI_UTIL_read_pw.html doc/html/man3/UI_create_method.html doc/html/man3/UI_new.html doc/html/man3/X509V3_EXT_nconf_nid.html doc/html/man3/X509V3_EXT_print.html doc/html/man3/X509V3_get_d2i.html doc/html/man3/X509V3_set_ctx.html doc/html/man3/X509_ACERT_add1_attr.html doc/html/man3/X509_ACERT_add_attr_nconf.html doc/html/man3/X509_ACERT_get0_holder_baseCertId.html doc/html/man3/X509_ACERT_get_attr.html doc/html/man3/X509_ACERT_print_ex.html doc/html/man3/X509_ALGOR_dup.html doc/html/man3/X509_ATTRIBUTE.html doc/html/man3/X509_CRL_get0_by_serial.html doc/html/man3/X509_EXTENSION_set_object.html doc/html/man3/X509_LOOKUP.html doc/html/man3/X509_LOOKUP_hash_dir.html doc/html/man3/X509_LOOKUP_meth_new.html doc/html/man3/X509_NAME_ENTRY_get_object.html doc/html/man3/X509_NAME_add_entry_by_txt.html doc/html/man3/X509_NAME_get0_der.html doc/html/man3/X509_NAME_get_index_by_NID.html doc/html/man3/X509_NAME_print_ex.html doc/html/man3/X509_PUBKEY_new.html doc/html/man3/X509_REQ_get_attr.html doc/html/man3/X509_REQ_get_extensions.html doc/html/man3/X509_SIG_get0.html doc/html/man3/X509_STORE_CTX_get_by_subject.html doc/html/man3/X509_STORE_CTX_get_error.html doc/html/man3/X509_STORE_CTX_new.html doc/html/man3/X509_STORE_CTX_set_verify_cb.html doc/html/man3/X509_STORE_add_cert.html doc/html/man3/X509_STORE_get0_param.html doc/html/man3/X509_STORE_new.html doc/html/man3/X509_STORE_set_verify_cb_func.html doc/html/man3/X509_VERIFY_PARAM_set_flags.html doc/html/man3/X509_add_cert.html doc/html/man3/X509_check_ca.html doc/html/man3/X509_check_host.html doc/html/man3/X509_check_issued.html doc/html/man3/X509_check_private_key.html doc/html/man3/X509_check_purpose.html doc/html/man3/X509_cmp.html doc/html/man3/X509_cmp_time.html doc/html/man3/X509_digest.html doc/html/man3/X509_dup.html doc/html/man3/X509_get0_distinguishing_id.html doc/html/man3/X509_get0_notBefore.html doc/html/man3/X509_get0_signature.html doc/html/man3/X509_get0_uids.html doc/html/man3/X509_get_default_cert_file.html doc/html/man3/X509_get_extension_flags.html doc/html/man3/X509_get_pubkey.html doc/html/man3/X509_get_serialNumber.html doc/html/man3/X509_get_subject_name.html doc/html/man3/X509_get_version.html doc/html/man3/X509_load_http.html doc/html/man3/X509_new.html doc/html/man3/X509_sign.html doc/html/man3/X509_verify.html doc/html/man3/X509_verify_cert.html doc/html/man3/X509v3_get_ext_by_NID.html doc/html/man3/b2i_PVK_bio_ex.html doc/html/man3/d2i_PKCS8PrivateKey_bio.html doc/html/man3/d2i_PrivateKey.html doc/html/man3/d2i_RSAPrivateKey.html doc/html/man3/d2i_SSL_SESSION.html doc/html/man3/d2i_X509.html doc/html/man3/i2d_CMS_bio_stream.html doc/html/man3/i2d_PKCS7_bio_stream.html doc/html/man3/i2d_re_X509_tbs.html doc/html/man3/o2i_SCT_LIST.html doc/html/man3/s2i_ASN1_IA5STRING.html
+2026-12-13T10:28:59.0062375Z rm -f doc/html/man5/config.html doc/html/man5/fips_config.html doc/html/man5/x509v3_config.html
+2026-12-13T10:28:59.0095194Z rm -f doc/html/man7/EVP_ASYM_CIPHER-RSA.html doc/html/man7/EVP_ASYM_CIPHER-SM2.html doc/html/man7/EVP_CIPHER-AES.html doc/html/man7/EVP_CIPHER-ARIA.html doc/html/man7/EVP_CIPHER-BLOWFISH.html doc/html/man7/EVP_CIPHER-CAMELLIA.html doc/html/man7/EVP_CIPHER-CAST.html doc/html/man7/EVP_CIPHER-CHACHA.html doc/html/man7/EVP_CIPHER-DES.html doc/html/man7/EVP_CIPHER-IDEA.html doc/html/man7/EVP_CIPHER-NULL.html doc/html/man7/EVP_CIPHER-RC2.html doc/html/man7/EVP_CIPHER-RC4.html doc/html/man7/EVP_CIPHER-RC5.html doc/html/man7/EVP_CIPHER-SEED.html doc/html/man7/EVP_CIPHER-SM4.html doc/html/man7/EVP_KDF-ARGON2.html doc/html/man7/EVP_KDF-HKDF.html doc/html/man7/EVP_KDF-HMAC-DRBG.html doc/html/man7/EVP_KDF-KB.html doc/html/man7/EVP_KDF-KRB5KDF.html doc/html/man7/EVP_KDF-PBKDF1.html doc/html/man7/EVP_KDF-PBKDF2.html doc/html/man7/EVP_KDF-PKCS12KDF.html doc/html/man7/EVP_KDF-PVKKDF.html doc/html/man7/EVP_KDF-SCRYPT.html doc/html/man7/EVP_KDF-SS.html doc/html/man7/EVP_KDF-SSHKDF.html doc/html/man7/EVP_KDF-TLS13_KDF.html doc/html/man7/EVP_KDF-TLS1_PRF.html doc/html/man7/EVP_KDF-X942-ASN1.html doc/html/man7/EVP_KDF-X942-CONCAT.html doc/html/man7/EVP_KDF-X963.html doc/html/man7/EVP_KEM-EC.html doc/html/man7/EVP_KEM-ML-KEM.html doc/html/man7/EVP_KEM-RSA.html doc/html/man7/EVP_KEM-X25519.html doc/html/man7/EVP_KEYEXCH-DH.html doc/html/man7/EVP_KEYEXCH-ECDH.html doc/html/man7/EVP_KEYEXCH-X25519.html doc/html/man7/EVP_MAC-BLAKE2.html doc/html/man7/EVP_MAC-CMAC.html doc/html/man7/EVP_MAC-GMAC.html doc/html/man7/EVP_MAC-HMAC.html doc/html/man7/EVP_MAC-KMAC.html doc/html/man7/EVP_MAC-Poly1305.html doc/html/man7/EVP_MAC-Siphash.html doc/html/man7/EVP_MD-BLAKE2.html doc/html/man7/EVP_MD-KECCAK.html doc/html/man7/EVP_MD-MD2.html doc/html/man7/EVP_MD-MD4.html doc/html/man7/EVP_MD-MD5-SHA1.html doc/html/man7/EVP_MD-MD5.html doc/html/man7/EVP_MD-MDC2.html doc/html/man7/EVP_MD-NULL.html doc/html/man7/EVP_MD-RIPEMD160.html doc/html/man7/EVP_MD-SHA1.html doc/html/man7/EVP_MD-SHA2.html doc/html/man7/EVP_MD-SHA3.html doc/html/man7/EVP_MD-SHAKE.html doc/html/man7/EVP_MD-SM3.html doc/html/man7/EVP_MD-WHIRLPOOL.html doc/html/man7/EVP_MD-common.html doc/html/man7/EVP_PKEY-DH.html doc/html/man7/EVP_PKEY-DSA.html doc/html/man7/EVP_PKEY-EC.html doc/html/man7/EVP_PKEY-FFC.html doc/html/man7/EVP_PKEY-HMAC.html doc/html/man7/EVP_PKEY-ML-DSA.html doc/html/man7/EVP_PKEY-ML-KEM.html doc/html/man7/EVP_PKEY-RSA.html doc/html/man7/EVP_PKEY-SLH-DSA.html doc/html/man7/EVP_PKEY-SM2.html doc/html/man7/EVP_PKEY-X25519.html doc/html/man7/EVP_RAND-CRNG-TEST.html doc/html/man7/EVP_RAND-CTR-DRBG.html doc/html/man7/EVP_RAND-HASH-DRBG.html doc/html/man7/EVP_RAND-HMAC-DRBG.html doc/html/man7/EVP_RAND-JITTER.html doc/html/man7/EVP_RAND-SEED-SRC.html doc/html/man7/EVP_RAND-TEST-RAND.html doc/html/man7/EVP_RAND.html doc/html/man7/EVP_SIGNATURE-DSA.html doc/html/man7/EVP_SIGNATURE-ECDSA.html doc/html/man7/EVP_SIGNATURE-ED25519.html doc/html/man7/EVP_SIGNATURE-HMAC.html doc/html/man7/EVP_SIGNATURE-ML-DSA.html doc/html/man7/EVP_SIGNATURE-RSA.html doc/html/man7/EVP_SIGNATURE-SLH-DSA.html doc/html/man7/OSSL_PROVIDER-FIPS.html doc/html/man7/OSSL_PROVIDER-base.html doc/html/man7/OSSL_PROVIDER-default.html doc/html/man7/OSSL_PROVIDER-legacy.html doc/html/man7/OSSL_PROVIDER-null.html doc/html/man7/OSSL_STORE-winstore.html doc/html/man7/RAND.html doc/html/man7/RSA-PSS.html doc/html/man7/X25519.html doc/html/man7/bio.html doc/html/man7/ct.html doc/html/man7/des_modes.html doc/html/man7/evp.html doc/html/man7/fips_module.html doc/html/man7/life_cycle-cipher.html doc/html/man7/life_cycle-digest.html doc/html/man7/life_cycle-kdf.html doc/html/man7/life_cycle-mac.html doc/html/man7/life_cycle-pkey.html doc/html/man7/life_cycle-rand.html doc/html/man7/openssl-core.h.html doc/html/man7/openssl-core_dispatch.h.html doc/html/man7/openssl-core_names.h.html doc/html/man7/openssl-env.html doc/html/man7/openssl-glossary.html doc/html/man7/openssl-qlog.html doc/html/man7/openssl-quic-concurrency.html doc/html/man7/openssl-quic.html doc/html/man7/openssl-threads.html doc/html/man7/openssl_user_macros.html doc/html/man7/ossl-guide-introduction.html doc/html/man7/ossl-guide-libcrypto-introduction.html doc/html/man7/ossl-guide-libraries-introduction.html doc/html/man7/ossl-guide-libssl-introduction.html doc/html/man7/ossl-guide-migration.html doc/html/man7/ossl-guide-quic-client-block.html doc/html/man7/ossl-guide-quic-client-non-block.html doc/html/man7/ossl-guide-quic-introduction.html doc/html/man7/ossl-guide-quic-multi-stream.html doc/html/man7/ossl-guide-quic-server-block.html doc/html/man7/ossl-guide-quic-server-non-block.html doc/html/man7/ossl-guide-tls-client-block.html doc/html/man7/ossl-guide-tls-client-non-block.html doc/html/man7/ossl-guide-tls-introduction.html doc/html/man7/ossl-guide-tls-server-block.html doc/html/man7/ossl_store-file.html doc/html/man7/ossl_store.html doc/html/man7/passphrase-encoding.html doc/html/man7/property.html doc/html/man7/provider-asym_cipher.html doc/html/man7/provider-base.html doc/html/man7/provider-cipher.html doc/html/man7/provider-decoder.html doc/html/man7/provider-digest.html doc/html/man7/provider-encoder.html doc/html/man7/provider-kdf.html doc/html/man7/provider-kem.html doc/html/man7/provider-keyexch.html doc/html/man7/provider-keymgmt.html doc/html/man7/provider-mac.html doc/html/man7/provider-object.html doc/html/man7/provider-rand.html doc/html/man7/provider-signature.html doc/html/man7/provider-skeymgmt.html doc/html/man7/provider-storemgmt.html doc/html/man7/provider.html doc/html/man7/proxy-certificates.html doc/html/man7/x509.html
+2026-12-13T10:28:59.0122114Z rm -f doc/man/man1/CA.pl.1 doc/man/man1/openssl-asn1parse.1 doc/man/man1/openssl-ca.1 doc/man/man1/openssl-ciphers.1 doc/man/man1/openssl-cmds.1 doc/man/man1/openssl-cmp.1 doc/man/man1/openssl-cms.1 doc/man/man1/openssl-crl.1 doc/man/man1/openssl-crl2pkcs7.1 doc/man/man1/openssl-dgst.1 doc/man/man1/openssl-dhparam.1 doc/man/man1/openssl-dsa.1 doc/man/man1/openssl-dsaparam.1 doc/man/man1/openssl-ec.1 doc/man/man1/openssl-ecparam.1 doc/man/man1/openssl-enc.1 doc/man/man1/openssl-engine.1 doc/man/man1/openssl-errstr.1 doc/man/man1/openssl-fipsinstall.1 doc/man/man1/openssl-format-options.1 doc/man/man1/openssl-gendsa.1 doc/man/man1/openssl-genpkey.1 doc/man/man1/openssl-genrsa.1 doc/man/man1/openssl-info.1 doc/man/man1/openssl-kdf.1 doc/man/man1/openssl-list.1 doc/man/man1/openssl-mac.1 doc/man/man1/openssl-namedisplay-options.1 doc/man/man1/openssl-nseq.1 doc/man/man1/openssl-ocsp.1 doc/man/man1/openssl-passphrase-options.1 doc/man/man1/openssl-passwd.1 doc/man/man1/openssl-pkcs12.1 doc/man/man1/openssl-pkcs7.1 doc/man/man1/openssl-pkcs8.1 doc/man/man1/openssl-pkey.1 doc/man/man1/openssl-pkeyparam.1 doc/man/man1/openssl-pkeyutl.1 doc/man/man1/openssl-prime.1 doc/man/man1/openssl-rand.1 doc/man/man1/openssl-rehash.1 doc/man/man1/openssl-req.1 doc/man/man1/openssl-rsa.1 doc/man/man1/openssl-rsautl.1 doc/man/man1/openssl-s_client.1 doc/man/man1/openssl-s_server.1 doc/man/man1/openssl-s_time.1 doc/man/man1/openssl-sess_id.1 doc/man/man1/openssl-skeyutl.1 doc/man/man1/openssl-smime.1 doc/man/man1/openssl-speed.1 doc/man/man1/openssl-spkac.1 doc/man/man1/openssl-srp.1 doc/man/man1/openssl-storeutl.1 doc/man/man1/openssl-ts.1 doc/man/man1/openssl-verification-options.1 doc/man/man1/openssl-verify.1 doc/man/man1/openssl-version.1 doc/man/man1/openssl-x509.1 doc/man/man1/openssl.1 doc/man/man1/tsget.1
+2026-12-13T10:28:59.0210859Z rm -f doc/man/man3/ADMISSIONS.3 doc/man/man3/ASN1_EXTERN_FUNCS.3 doc/man/man3/ASN1_INTEGER_get_int64.3 doc/man/man3/ASN1_INTEGER_new.3 doc/man/man3/ASN1_ITEM_lookup.3 doc/man/man3/ASN1_OBJECT_new.3 doc/man/man3/ASN1_STRING_TABLE_add.3 doc/man/man3/ASN1_STRING_length.3 doc/man/man3/ASN1_STRING_new.3 doc/man/man3/ASN1_STRING_print_ex.3 doc/man/man3/ASN1_TIME_set.3 doc/man/man3/ASN1_TYPE_get.3 doc/man/man3/ASN1_aux_cb.3 doc/man/man3/ASN1_generate_nconf.3 doc/man/man3/ASN1_item_d2i_bio.3 doc/man/man3/ASN1_item_new.3 doc/man/man3/ASN1_item_sign.3 doc/man/man3/ASYNC_WAIT_CTX_new.3 doc/man/man3/ASYNC_start_job.3 doc/man/man3/BF_encrypt.3 doc/man/man3/BIO_ADDR.3 doc/man/man3/BIO_ADDRINFO.3 doc/man/man3/BIO_connect.3 doc/man/man3/BIO_ctrl.3 doc/man/man3/BIO_f_base64.3 doc/man/man3/BIO_f_buffer.3 doc/man/man3/BIO_f_cipher.3 doc/man/man3/BIO_f_md.3 doc/man/man3/BIO_f_null.3 doc/man/man3/BIO_f_prefix.3 doc/man/man3/BIO_f_readbuffer.3 doc/man/man3/BIO_f_ssl.3 doc/man/man3/BIO_find_type.3 doc/man/man3/BIO_get_data.3 doc/man/man3/BIO_get_ex_new_index.3 doc/man/man3/BIO_get_rpoll_descriptor.3 doc/man/man3/BIO_meth_new.3 doc/man/man3/BIO_new.3 doc/man/man3/BIO_new_CMS.3 doc/man/man3/BIO_parse_hostserv.3 doc/man/man3/BIO_printf.3 doc/man/man3/BIO_push.3 doc/man/man3/BIO_read.3 doc/man/man3/BIO_s_accept.3 doc/man/man3/BIO_s_bio.3 doc/man/man3/BIO_s_connect.3 doc/man/man3/BIO_s_core.3 doc/man/man3/BIO_s_datagram.3 doc/man/man3/BIO_s_dgram_pair.3 doc/man/man3/BIO_s_fd.3 doc/man/man3/BIO_s_file.3 doc/man/man3/BIO_s_mem.3 doc/man/man3/BIO_s_null.3 doc/man/man3/BIO_s_socket.3 doc/man/man3/BIO_sendmmsg.3 doc/man/man3/BIO_set_callback.3 doc/man/man3/BIO_set_flags.3 doc/man/man3/BIO_should_retry.3 doc/man/man3/BIO_socket_wait.3 doc/man/man3/BN_BLINDING_new.3 doc/man/man3/BN_CTX_new.3 doc/man/man3/BN_CTX_start.3 doc/man/man3/BN_add.3 doc/man/man3/BN_add_word.3 doc/man/man3/BN_bn2bin.3 doc/man/man3/BN_cmp.3 doc/man/man3/BN_copy.3 doc/man/man3/BN_generate_prime.3 doc/man/man3/BN_mod_exp_mont.3 doc/man/man3/BN_mod_inverse.3 doc/man/man3/BN_mod_mul_montgomery.3 doc/man/man3/BN_mod_mul_reciprocal.3 doc/man/man3/BN_new.3 doc/man/man3/BN_num_bytes.3 doc/man/man3/BN_rand.3 doc/man/man3/BN_security_bits.3 doc/man/man3/BN_set_bit.3 doc/man/man3/BN_swap.3 doc/man/man3/BN_zero.3 doc/man/man3/BUF_MEM_new.3 doc/man/man3/CMAC_CTX.3 doc/man/man3/CMS_EncryptedData_decrypt.3 doc/man/man3/CMS_EncryptedData_encrypt.3 doc/man/man3/CMS_EncryptedData_set1_key.3 doc/man/man3/CMS_EnvelopedData_create.3 doc/man/man3/CMS_add0_cert.3 doc/man/man3/CMS_add1_recipient_cert.3 doc/man/man3/CMS_add1_signer.3 doc/man/man3/CMS_compress.3 doc/man/man3/CMS_data_create.3 doc/man/man3/CMS_decrypt.3 doc/man/man3/CMS_digest_create.3 doc/man/man3/CMS_encrypt.3 doc/man/man3/CMS_final.3 doc/man/man3/CMS_get0_RecipientInfos.3 doc/man/man3/CMS_get0_SignerInfos.3 doc/man/man3/CMS_get0_type.3 doc/man/man3/CMS_get1_ReceiptRequest.3 doc/man/man3/CMS_sign.3 doc/man/man3/CMS_sign_receipt.3 doc/man/man3/CMS_signed_get_attr.3 doc/man/man3/CMS_uncompress.3 doc/man/man3/CMS_verify.3 doc/man/man3/CMS_verify_receipt.3 doc/man/man3/COMP_CTX_new.3 doc/man/man3/CONF_modules_free.3 doc/man/man3/CONF_modules_load_file.3 doc/man/man3/CRYPTO_THREAD_run_once.3 doc/man/man3/CRYPTO_get_ex_new_index.3 doc/man/man3/CRYPTO_memcmp.3 doc/man/man3/CTLOG_STORE_get0_log_by_id.3 doc/man/man3/CTLOG_STORE_new.3 doc/man/man3/CTLOG_new.3 doc/man/man3/CT_POLICY_EVAL_CTX_new.3 doc/man/man3/DEFINE_STACK_OF.3 doc/man/man3/DES_random_key.3 doc/man/man3/DH_generate_key.3 doc/man/man3/DH_generate_parameters.3 doc/man/man3/DH_get0_pqg.3 doc/man/man3/DH_get_1024_160.3 doc/man/man3/DH_meth_new.3 doc/man/man3/DH_new.3 doc/man/man3/DH_new_by_nid.3 doc/man/man3/DH_set_method.3 doc/man/man3/DH_size.3 doc/man/man3/DSA_SIG_new.3 doc/man/man3/DSA_do_sign.3 doc/man/man3/DSA_dup_DH.3 doc/man/man3/DSA_generate_key.3 doc/man/man3/DSA_generate_parameters.3 doc/man/man3/DSA_get0_pqg.3 doc/man/man3/DSA_meth_new.3 doc/man/man3/DSA_new.3 doc/man/man3/DSA_set_method.3 doc/man/man3/DSA_sign.3 doc/man/man3/DSA_size.3 doc/man/man3/DTLS_get_data_mtu.3 doc/man/man3/DTLS_set_timer_cb.3 doc/man/man3/DTLSv1_get_timeout.3 doc/man/man3/DTLSv1_handle_timeout.3 doc/man/man3/DTLSv1_listen.3 doc/man/man3/ECDSA_SIG_new.3 doc/man/man3/ECDSA_sign.3 doc/man/man3/ECPKParameters_print.3 doc/man/man3/EC_GFp_simple_method.3 doc/man/man3/EC_GROUP_copy.3 doc/man/man3/EC_GROUP_new.3 doc/man/man3/EC_KEY_get_enc_flags.3 doc/man/man3/EC_KEY_new.3 doc/man/man3/EC_POINT_add.3 doc/man/man3/EC_POINT_new.3 doc/man/man3/ENGINE_add.3 doc/man/man3/ERR_GET_LIB.3 doc/man/man3/ERR_clear_error.3 doc/man/man3/ERR_error_string.3 doc/man/man3/ERR_get_error.3 doc/man/man3/ERR_load_crypto_strings.3 doc/man/man3/ERR_load_strings.3 doc/man/man3/ERR_new.3 doc/man/man3/ERR_print_errors.3 doc/man/man3/ERR_put_error.3 doc/man/man3/ERR_remove_state.3 doc/man/man3/ERR_set_mark.3 doc/man/man3/EVP_ASYM_CIPHER_free.3 doc/man/man3/EVP_BytesToKey.3 doc/man/man3/EVP_CIPHER_CTX_get_app_data.3 doc/man/man3/EVP_CIPHER_CTX_get_cipher_data.3 doc/man/man3/EVP_CIPHER_CTX_get_original_iv.3 doc/man/man3/EVP_CIPHER_meth_new.3 doc/man/man3/EVP_DigestInit.3 doc/man/man3/EVP_DigestSignInit.3 doc/man/man3/EVP_DigestVerifyInit.3 doc/man/man3/EVP_EncodeInit.3 doc/man/man3/EVP_EncryptInit.3 doc/man/man3/EVP_KDF.3 doc/man/man3/EVP_KEM_free.3 doc/man/man3/EVP_KEYEXCH_free.3 doc/man/man3/EVP_KEYMGMT.3 doc/man/man3/EVP_MAC.3 doc/man/man3/EVP_MD_meth_new.3 doc/man/man3/EVP_OpenInit.3 doc/man/man3/EVP_PBE_CipherInit.3 doc/man/man3/EVP_PKEY2PKCS8.3 doc/man/man3/EVP_PKEY_ASN1_METHOD.3 doc/man/man3/EVP_PKEY_CTX_ctrl.3 doc/man/man3/EVP_PKEY_CTX_get0_libctx.3 doc/man/man3/EVP_PKEY_CTX_get0_pkey.3 doc/man/man3/EVP_PKEY_CTX_get_algor.3 doc/man/man3/EVP_PKEY_CTX_new.3 doc/man/man3/EVP_PKEY_CTX_set1_pbe_pass.3 doc/man/man3/EVP_PKEY_CTX_set_hkdf_md.3 doc/man/man3/EVP_PKEY_CTX_set_params.3 doc/man/man3/EVP_PKEY_CTX_set_rsa_pss_keygen_md.3 doc/man/man3/EVP_PKEY_CTX_set_scrypt_N.3 doc/man/man3/EVP_PKEY_CTX_set_tls1_prf_md.3 doc/man/man3/EVP_PKEY_asn1_get_count.3 doc/man/man3/EVP_PKEY_check.3 doc/man/man3/EVP_PKEY_copy_parameters.3 doc/man/man3/EVP_PKEY_decapsulate.3 doc/man/man3/EVP_PKEY_decrypt.3 doc/man/man3/EVP_PKEY_derive.3 doc/man/man3/EVP_PKEY_digestsign_supports_digest.3 doc/man/man3/EVP_PKEY_encapsulate.3 doc/man/man3/EVP_PKEY_encrypt.3 doc/man/man3/EVP_PKEY_fromdata.3 doc/man/man3/EVP_PKEY_get_attr.3 doc/man/man3/EVP_PKEY_get_default_digest_nid.3 doc/man/man3/EVP_PKEY_get_field_type.3 doc/man/man3/EVP_PKEY_get_group_name.3 doc/man/man3/EVP_PKEY_get_size.3 doc/man/man3/EVP_PKEY_gettable_params.3 doc/man/man3/EVP_PKEY_is_a.3 doc/man/man3/EVP_PKEY_keygen.3 doc/man/man3/EVP_PKEY_meth_get_count.3 doc/man/man3/EVP_PKEY_meth_new.3 doc/man/man3/EVP_PKEY_new.3 doc/man/man3/EVP_PKEY_print_private.3 doc/man/man3/EVP_PKEY_set1_RSA.3 doc/man/man3/EVP_PKEY_set1_encoded_public_key.3 doc/man/man3/EVP_PKEY_set_type.3 doc/man/man3/EVP_PKEY_settable_params.3 doc/man/man3/EVP_PKEY_sign.3 doc/man/man3/EVP_PKEY_todata.3 doc/man/man3/EVP_PKEY_verify.3 doc/man/man3/EVP_PKEY_verify_recover.3 doc/man/man3/EVP_RAND.3 doc/man/man3/EVP_SIGNATURE.3 doc/man/man3/EVP_SKEY.3 doc/man/man3/EVP_SKEYMGMT.3 doc/man/man3/EVP_SealInit.3 doc/man/man3/EVP_SignInit.3 doc/man/man3/EVP_VerifyInit.3 doc/man/man3/EVP_aes_128_gcm.3 doc/man/man3/EVP_aria_128_gcm.3 doc/man/man3/EVP_bf_cbc.3 doc/man/man3/EVP_blake2b512.3 doc/man/man3/EVP_camellia_128_ecb.3 doc/man/man3/EVP_cast5_cbc.3 doc/man/man3/EVP_chacha20.3 doc/man/man3/EVP_des_cbc.3 doc/man/man3/EVP_desx_cbc.3 doc/man/man3/EVP_idea_cbc.3 doc/man/man3/EVP_md2.3 doc/man/man3/EVP_md4.3 doc/man/man3/EVP_md5.3 doc/man/man3/EVP_mdc2.3 doc/man/man3/EVP_rc2_cbc.3 doc/man/man3/EVP_rc4.3 doc/man/man3/EVP_rc5_32_12_16_cbc.3 doc/man/man3/EVP_ripemd160.3 doc/man/man3/EVP_seed_cbc.3 doc/man/man3/EVP_set_default_properties.3 doc/man/man3/EVP_sha1.3 doc/man/man3/EVP_sha224.3 doc/man/man3/EVP_sha3_224.3 doc/man/man3/EVP_sm3.3 doc/man/man3/EVP_sm4_cbc.3 doc/man/man3/EVP_whirlpool.3 doc/man/man3/GENERAL_NAME.3 doc/man/man3/HMAC.3 doc/man/man3/MD5.3 doc/man/man3/MDC2_Init.3 doc/man/man3/NAME_CONSTRAINTS_check.3 doc/man/man3/NCONF_new_ex.3 doc/man/man3/OBJ_nid2obj.3 doc/man/man3/OCSP_REQUEST_new.3 doc/man/man3/OCSP_cert_to_id.3 doc/man/man3/OCSP_request_add1_nonce.3 doc/man/man3/OCSP_resp_find_status.3 doc/man/man3/OCSP_response_status.3 doc/man/man3/OCSP_sendreq_new.3 doc/man/man3/OPENSSL_Applink.3 doc/man/man3/OPENSSL_FILE.3 doc/man/man3/OPENSSL_LH_COMPFUNC.3 doc/man/man3/OPENSSL_LH_stats.3 doc/man/man3/OPENSSL_armcap.3 doc/man/man3/OPENSSL_config.3 doc/man/man3/OPENSSL_fork_prepare.3 doc/man/man3/OPENSSL_gmtime.3 doc/man/man3/OPENSSL_hexchar2int.3 doc/man/man3/OPENSSL_ia32cap.3 doc/man/man3/OPENSSL_init_crypto.3 doc/man/man3/OPENSSL_init_ssl.3 doc/man/man3/OPENSSL_instrument_bus.3 doc/man/man3/OPENSSL_load_builtin_modules.3 doc/man/man3/OPENSSL_load_u16_le.3 doc/man/man3/OPENSSL_malloc.3 doc/man/man3/OPENSSL_ppccap.3 doc/man/man3/OPENSSL_riscvcap.3 doc/man/man3/OPENSSL_s390xcap.3 doc/man/man3/OPENSSL_secure_malloc.3 doc/man/man3/OPENSSL_strcasecmp.3 doc/man/man3/OSSL_ALGORITHM.3 doc/man/man3/OSSL_CALLBACK.3 doc/man/man3/OSSL_CMP_ATAV_set0.3 doc/man/man3/OSSL_CMP_CTX_new.3 doc/man/man3/OSSL_CMP_HDR_get0_transactionID.3 doc/man/man3/OSSL_CMP_ITAV_new_caCerts.3 doc/man/man3/OSSL_CMP_ITAV_set0.3 doc/man/man3/OSSL_CMP_MSG_get0_header.3 doc/man/man3/OSSL_CMP_MSG_http_perform.3 doc/man/man3/OSSL_CMP_SRV_CTX_new.3 doc/man/man3/OSSL_CMP_STATUSINFO_new.3 doc/man/man3/OSSL_CMP_exec_certreq.3 doc/man/man3/OSSL_CMP_log_open.3 doc/man/man3/OSSL_CMP_validate_msg.3 doc/man/man3/OSSL_CORE_MAKE_FUNC.3 doc/man/man3/OSSL_CRMF_MSG_get0_tmpl.3 doc/man/man3/OSSL_CRMF_MSG_set0_validity.3 doc/man/man3/OSSL_CRMF_MSG_set1_regCtrl_regToken.3 doc/man/man3/OSSL_CRMF_MSG_set1_regInfo_certReq.3 doc/man/man3/OSSL_CRMF_pbmp_new.3 doc/man/man3/OSSL_DECODER.3 doc/man/man3/OSSL_DECODER_CTX.3 doc/man/man3/OSSL_DECODER_CTX_new_for_pkey.3 doc/man/man3/OSSL_DECODER_from_bio.3 doc/man/man3/OSSL_DISPATCH.3 doc/man/man3/OSSL_ENCODER.3 doc/man/man3/OSSL_ENCODER_CTX.3 doc/man/man3/OSSL_ENCODER_CTX_new_for_pkey.3 doc/man/man3/OSSL_ENCODER_to_bio.3 doc/man/man3/OSSL_ERR_STATE_save.3 doc/man/man3/OSSL_ESS_check_signing_certs.3 doc/man/man3/OSSL_GENERAL_NAMES_print.3 doc/man/man3/OSSL_HPKE_CTX_new.3 doc/man/man3/OSSL_HTTP_REQ_CTX.3 doc/man/man3/OSSL_HTTP_parse_url.3 doc/man/man3/OSSL_HTTP_transfer.3 doc/man/man3/OSSL_IETF_ATTR_SYNTAX.3 doc/man/man3/OSSL_IETF_ATTR_SYNTAX_print.3 doc/man/man3/OSSL_INDICATOR_set_callback.3 doc/man/man3/OSSL_ITEM.3 doc/man/man3/OSSL_LIB_CTX.3 doc/man/man3/OSSL_LIB_CTX_set_conf_diagnostics.3 doc/man/man3/OSSL_PARAM.3 doc/man/man3/OSSL_PARAM_BLD.3 doc/man/man3/OSSL_PARAM_allocate_from_text.3 doc/man/man3/OSSL_PARAM_dup.3 doc/man/man3/OSSL_PARAM_int.3 doc/man/man3/OSSL_PARAM_print_to_bio.3 doc/man/man3/OSSL_PROVIDER.3 doc/man/man3/OSSL_QUIC_client_method.3 doc/man/man3/OSSL_SELF_TEST_new.3 doc/man/man3/OSSL_SELF_TEST_set_callback.3 doc/man/man3/OSSL_STORE_INFO.3 doc/man/man3/OSSL_STORE_LOADER.3 doc/man/man3/OSSL_STORE_SEARCH.3 doc/man/man3/OSSL_STORE_attach.3 doc/man/man3/OSSL_STORE_expect.3 doc/man/man3/OSSL_STORE_open.3 doc/man/man3/OSSL_sleep.3 doc/man/man3/OSSL_trace_enabled.3 doc/man/man3/OSSL_trace_get_category_num.3 doc/man/man3/OSSL_trace_set_channel.3 doc/man/man3/OpenSSL_add_all_algorithms.3 doc/man/man3/OpenSSL_version.3 doc/man/man3/PBMAC1_get1_pbkdf2_param.3 doc/man/man3/PEM_X509_INFO_read_bio_ex.3 doc/man/man3/PEM_bytes_read_bio.3 doc/man/man3/PEM_read.3 doc/man/man3/PEM_read_CMS.3 doc/man/man3/PEM_read_bio_PrivateKey.3 doc/man/man3/PEM_read_bio_ex.3 doc/man/man3/PEM_write_bio_CMS_stream.3 doc/man/man3/PEM_write_bio_PKCS7_stream.3 doc/man/man3/PKCS12_PBE_keyivgen.3 doc/man/man3/PKCS12_SAFEBAG_create_cert.3 doc/man/man3/PKCS12_SAFEBAG_get0_attrs.3 doc/man/man3/PKCS12_SAFEBAG_get1_cert.3 doc/man/man3/PKCS12_SAFEBAG_set0_attrs.3 doc/man/man3/PKCS12_add1_attr_by_NID.3 doc/man/man3/PKCS12_add_CSPName_asc.3 doc/man/man3/PKCS12_add_cert.3 doc/man/man3/PKCS12_add_friendlyname_asc.3 doc/man/man3/PKCS12_add_localkeyid.3 doc/man/man3/PKCS12_add_safe.3 doc/man/man3/PKCS12_create.3 doc/man/man3/PKCS12_decrypt_skey.3 doc/man/man3/PKCS12_gen_mac.3 doc/man/man3/PKCS12_get_friendlyname.3 doc/man/man3/PKCS12_init.3 doc/man/man3/PKCS12_item_decrypt_d2i.3 doc/man/man3/PKCS12_key_gen_utf8_ex.3 doc/man/man3/PKCS12_newpass.3 doc/man/man3/PKCS12_pack_p7encdata.3 doc/man/man3/PKCS12_parse.3 doc/man/man3/PKCS5_PBE_keyivgen.3 doc/man/man3/PKCS5_PBKDF2_HMAC.3 doc/man/man3/PKCS7_decrypt.3 doc/man/man3/PKCS7_encrypt.3 doc/man/man3/PKCS7_get_octet_string.3 doc/man/man3/PKCS7_sign.3 doc/man/man3/PKCS7_sign_add_signer.3 doc/man/man3/PKCS7_type_is_other.3 doc/man/man3/PKCS7_verify.3 doc/man/man3/PKCS8_encrypt.3 doc/man/man3/PKCS8_pkey_add1_attr.3 doc/man/man3/RAND_add.3 doc/man/man3/RAND_bytes.3 doc/man/man3/RAND_cleanup.3 doc/man/man3/RAND_egd.3 doc/man/man3/RAND_get0_primary.3 doc/man/man3/RAND_load_file.3 doc/man/man3/RAND_set_DRBG_type.3 doc/man/man3/RAND_set_rand_method.3 doc/man/man3/RC4_set_key.3 doc/man/man3/RIPEMD160_Init.3 doc/man/man3/RSA_blinding_on.3 doc/man/man3/RSA_check_key.3 doc/man/man3/RSA_generate_key.3 doc/man/man3/RSA_get0_key.3 doc/man/man3/RSA_meth_new.3 doc/man/man3/RSA_new.3 doc/man/man3/RSA_padding_add_PKCS1_type_1.3 doc/man/man3/RSA_print.3 doc/man/man3/RSA_private_encrypt.3 doc/man/man3/RSA_public_encrypt.3 doc/man/man3/RSA_set_method.3 doc/man/man3/RSA_sign.3 doc/man/man3/RSA_sign_ASN1_OCTET_STRING.3 doc/man/man3/RSA_size.3 doc/man/man3/SCT_new.3 doc/man/man3/SCT_print.3 doc/man/man3/SCT_validate.3 doc/man/man3/SHA256_Init.3 doc/man/man3/SMIME_read_ASN1.3 doc/man/man3/SMIME_read_CMS.3 doc/man/man3/SMIME_read_PKCS7.3 doc/man/man3/SMIME_write_ASN1.3 doc/man/man3/SMIME_write_CMS.3 doc/man/man3/SMIME_write_PKCS7.3 doc/man/man3/SRP_Calc_B.3 doc/man/man3/SRP_VBASE_new.3 doc/man/man3/SRP_create_verifier.3 doc/man/man3/SRP_user_pwd_new.3 doc/man/man3/SSL_CIPHER_get_name.3 doc/man/man3/SSL_COMP_add_compression_method.3 doc/man/man3/SSL_CONF_CTX_new.3 doc/man/man3/SSL_CONF_CTX_set1_prefix.3 doc/man/man3/SSL_CONF_CTX_set_flags.3 doc/man/man3/SSL_CONF_CTX_set_ssl_ctx.3 doc/man/man3/SSL_CONF_cmd.3 doc/man/man3/SSL_CONF_cmd_argv.3 doc/man/man3/SSL_CTX_add1_chain_cert.3 doc/man/man3/SSL_CTX_add_extra_chain_cert.3 doc/man/man3/SSL_CTX_add_session.3 doc/man/man3/SSL_CTX_config.3 doc/man/man3/SSL_CTX_ctrl.3 doc/man/man3/SSL_CTX_dane_enable.3 doc/man/man3/SSL_CTX_flush_sessions.3 doc/man/man3/SSL_CTX_free.3 doc/man/man3/SSL_CTX_get0_param.3 doc/man/man3/SSL_CTX_get_verify_mode.3 doc/man/man3/SSL_CTX_has_client_custom_ext.3 doc/man/man3/SSL_CTX_load_verify_locations.3 doc/man/man3/SSL_CTX_new.3 doc/man/man3/SSL_CTX_sess_number.3 doc/man/man3/SSL_CTX_sess_set_cache_size.3 doc/man/man3/SSL_CTX_sess_set_get_cb.3 doc/man/man3/SSL_CTX_sessions.3 doc/man/man3/SSL_CTX_set0_CA_list.3 doc/man/man3/SSL_CTX_set1_cert_comp_preference.3 doc/man/man3/SSL_CTX_set1_curves.3 doc/man/man3/SSL_CTX_set1_sigalgs.3 doc/man/man3/SSL_CTX_set1_verify_cert_store.3 doc/man/man3/SSL_CTX_set_alpn_select_cb.3 doc/man/man3/SSL_CTX_set_cert_cb.3 doc/man/man3/SSL_CTX_set_cert_store.3 doc/man/man3/SSL_CTX_set_cert_verify_callback.3 doc/man/man3/SSL_CTX_set_cipher_list.3 doc/man/man3/SSL_CTX_set_client_cert_cb.3 doc/man/man3/SSL_CTX_set_client_hello_cb.3 doc/man/man3/SSL_CTX_set_ct_validation_callback.3 doc/man/man3/SSL_CTX_set_ctlog_list_file.3 doc/man/man3/SSL_CTX_set_default_passwd_cb.3 doc/man/man3/SSL_CTX_set_domain_flags.3 doc/man/man3/SSL_CTX_set_generate_session_id.3 doc/man/man3/SSL_CTX_set_info_callback.3 doc/man/man3/SSL_CTX_set_keylog_callback.3 doc/man/man3/SSL_CTX_set_max_cert_list.3 doc/man/man3/SSL_CTX_set_min_proto_version.3 doc/man/man3/SSL_CTX_set_mode.3 doc/man/man3/SSL_CTX_set_msg_callback.3 doc/man/man3/SSL_CTX_set_new_pending_conn_cb.3 doc/man/man3/SSL_CTX_set_num_tickets.3 doc/man/man3/SSL_CTX_set_options.3 doc/man/man3/SSL_CTX_set_psk_client_callback.3 doc/man/man3/SSL_CTX_set_quiet_shutdown.3 doc/man/man3/SSL_CTX_set_read_ahead.3 doc/man/man3/SSL_CTX_set_record_padding_callback.3 doc/man/man3/SSL_CTX_set_security_level.3 doc/man/man3/SSL_CTX_set_session_cache_mode.3 doc/man/man3/SSL_CTX_set_session_id_context.3 doc/man/man3/SSL_CTX_set_session_ticket_cb.3 doc/man/man3/SSL_CTX_set_split_send_fragment.3 doc/man/man3/SSL_CTX_set_srp_password.3 doc/man/man3/SSL_CTX_set_ssl_version.3 doc/man/man3/SSL_CTX_set_stateless_cookie_generate_cb.3 doc/man/man3/SSL_CTX_set_timeout.3 doc/man/man3/SSL_CTX_set_tlsext_servername_callback.3 doc/man/man3/SSL_CTX_set_tlsext_status_cb.3 doc/man/man3/SSL_CTX_set_tlsext_ticket_key_cb.3 doc/man/man3/SSL_CTX_set_tlsext_use_srtp.3 doc/man/man3/SSL_CTX_set_tmp_dh_callback.3 doc/man/man3/SSL_CTX_set_tmp_ecdh.3 doc/man/man3/SSL_CTX_set_verify.3 doc/man/man3/SSL_CTX_use_certificate.3 doc/man/man3/SSL_CTX_use_psk_identity_hint.3 doc/man/man3/SSL_CTX_use_serverinfo.3 doc/man/man3/SSL_SESSION_free.3 doc/man/man3/SSL_SESSION_get0_cipher.3 doc/man/man3/SSL_SESSION_get0_hostname.3 doc/man/man3/SSL_SESSION_get0_id_context.3 doc/man/man3/SSL_SESSION_get0_peer.3 doc/man/man3/SSL_SESSION_get_compress_id.3 doc/man/man3/SSL_SESSION_get_protocol_version.3 doc/man/man3/SSL_SESSION_get_time.3 doc/man/man3/SSL_SESSION_has_ticket.3 doc/man/man3/SSL_SESSION_is_resumable.3 doc/man/man3/SSL_SESSION_print.3 doc/man/man3/SSL_SESSION_set1_id.3 doc/man/man3/SSL_accept.3 doc/man/man3/SSL_accept_stream.3 doc/man/man3/SSL_alert_type_string.3 doc/man/man3/SSL_alloc_buffers.3 doc/man/man3/SSL_check_chain.3 doc/man/man3/SSL_clear.3 doc/man/man3/SSL_connect.3 doc/man/man3/SSL_do_handshake.3 doc/man/man3/SSL_export_keying_material.3 doc/man/man3/SSL_extension_supported.3 doc/man/man3/SSL_free.3 doc/man/man3/SSL_get0_connection.3 doc/man/man3/SSL_get0_group_name.3 doc/man/man3/SSL_get0_peer_rpk.3 doc/man/man3/SSL_get0_peer_scts.3 doc/man/man3/SSL_get1_builtin_sigalgs.3 doc/man/man3/SSL_get_SSL_CTX.3 doc/man/man3/SSL_get_all_async_fds.3 doc/man/man3/SSL_get_certificate.3 doc/man/man3/SSL_get_ciphers.3 doc/man/man3/SSL_get_client_random.3 doc/man/man3/SSL_get_conn_close_info.3 doc/man/man3/SSL_get_current_cipher.3 doc/man/man3/SSL_get_default_timeout.3 doc/man/man3/SSL_get_error.3 doc/man/man3/SSL_get_event_timeout.3 doc/man/man3/SSL_get_extms_support.3 doc/man/man3/SSL_get_fd.3 doc/man/man3/SSL_get_handshake_rtt.3 doc/man/man3/SSL_get_peer_cert_chain.3 doc/man/man3/SSL_get_peer_certificate.3 doc/man/man3/SSL_get_peer_signature_nid.3 doc/man/man3/SSL_get_peer_tmp_key.3 doc/man/man3/SSL_get_psk_identity.3 doc/man/man3/SSL_get_rbio.3 doc/man/man3/SSL_get_rpoll_descriptor.3 doc/man/man3/SSL_get_session.3 doc/man/man3/SSL_get_shared_sigalgs.3 doc/man/man3/SSL_get_stream_id.3 doc/man/man3/SSL_get_stream_read_state.3 doc/man/man3/SSL_get_value_uint.3 doc/man/man3/SSL_get_verify_result.3 doc/man/man3/SSL_get_version.3 doc/man/man3/SSL_group_to_name.3 doc/man/man3/SSL_handle_events.3 doc/man/man3/SSL_in_init.3 doc/man/man3/SSL_inject_net_dgram.3 doc/man/man3/SSL_key_update.3 doc/man/man3/SSL_library_init.3 doc/man/man3/SSL_load_client_CA_file.3 doc/man/man3/SSL_new.3 doc/man/man3/SSL_new_domain.3 doc/man/man3/SSL_new_listener.3 doc/man/man3/SSL_new_stream.3 doc/man/man3/SSL_pending.3 doc/man/man3/SSL_poll.3 doc/man/man3/SSL_read.3 doc/man/man3/SSL_read_early_data.3 doc/man/man3/SSL_rstate_string.3 doc/man/man3/SSL_session_reused.3 doc/man/man3/SSL_set1_host.3 doc/man/man3/SSL_set1_initial_peer_addr.3 doc/man/man3/SSL_set1_server_cert_type.3 doc/man/man3/SSL_set_async_callback.3 doc/man/man3/SSL_set_bio.3 doc/man/man3/SSL_set_blocking_mode.3 doc/man/man3/SSL_set_connect_state.3 doc/man/man3/SSL_set_default_stream_mode.3 doc/man/man3/SSL_set_fd.3 doc/man/man3/SSL_set_incoming_stream_policy.3 doc/man/man3/SSL_set_quic_tls_cbs.3 doc/man/man3/SSL_set_retry_verify.3 doc/man/man3/SSL_set_session.3 doc/man/man3/SSL_set_session_secret_cb.3 doc/man/man3/SSL_set_shutdown.3 doc/man/man3/SSL_set_verify_result.3 doc/man/man3/SSL_shutdown.3 doc/man/man3/SSL_state_string.3 doc/man/man3/SSL_stream_conclude.3 doc/man/man3/SSL_stream_reset.3 doc/man/man3/SSL_want.3 doc/man/man3/SSL_write.3 doc/man/man3/TS_RESP_CTX_new.3 doc/man/man3/TS_VERIFY_CTX.3 doc/man/man3/UI_STRING.3 doc/man/man3/UI_UTIL_read_pw.3 doc/man/man3/UI_create_method.3 doc/man/man3/UI_new.3 doc/man/man3/X509V3_EXT_nconf_nid.3 doc/man/man3/X509V3_EXT_print.3 doc/man/man3/X509V3_get_d2i.3 doc/man/man3/X509V3_set_ctx.3 doc/man/man3/X509_ACERT_add1_attr.3 doc/man/man3/X509_ACERT_add_attr_nconf.3 doc/man/man3/X509_ACERT_get0_holder_baseCertId.3 doc/man/man3/X509_ACERT_get_attr.3 doc/man/man3/X509_ACERT_print_ex.3 doc/man/man3/X509_ALGOR_dup.3 doc/man/man3/X509_ATTRIBUTE.3 doc/man/man3/X509_CRL_get0_by_serial.3 doc/man/man3/X509_EXTENSION_set_object.3 doc/man/man3/X509_LOOKUP.3 doc/man/man3/X509_LOOKUP_hash_dir.3 doc/man/man3/X509_LOOKUP_meth_new.3 doc/man/man3/X509_NAME_ENTRY_get_object.3 doc/man/man3/X509_NAME_add_entry_by_txt.3 doc/man/man3/X509_NAME_get0_der.3 doc/man/man3/X509_NAME_get_index_by_NID.3 doc/man/man3/X509_NAME_print_ex.3 doc/man/man3/X509_PUBKEY_new.3 doc/man/man3/X509_REQ_get_attr.3 doc/man/man3/X509_REQ_get_extensions.3 doc/man/man3/X509_SIG_get0.3 doc/man/man3/X509_STORE_CTX_get_by_subject.3 doc/man/man3/X509_STORE_CTX_get_error.3 doc/man/man3/X509_STORE_CTX_new.3 doc/man/man3/X509_STORE_CTX_set_verify_cb.3 doc/man/man3/X509_STORE_add_cert.3 doc/man/man3/X509_STORE_get0_param.3 doc/man/man3/X509_STORE_new.3 doc/man/man3/X509_STORE_set_verify_cb_func.3 doc/man/man3/X509_VERIFY_PARAM_set_flags.3 doc/man/man3/X509_add_cert.3 doc/man/man3/X509_check_ca.3 doc/man/man3/X509_check_host.3 doc/man/man3/X509_check_issued.3 doc/man/man3/X509_check_private_key.3 doc/man/man3/X509_check_purpose.3 doc/man/man3/X509_cmp.3 doc/man/man3/X509_cmp_time.3 doc/man/man3/X509_digest.3 doc/man/man3/X509_dup.3 doc/man/man3/X509_get0_distinguishing_id.3 doc/man/man3/X509_get0_notBefore.3 doc/man/man3/X509_get0_signature.3 doc/man/man3/X509_get0_uids.3 doc/man/man3/X509_get_default_cert_file.3 doc/man/man3/X509_get_extension_flags.3 doc/man/man3/X509_get_pubkey.3 doc/man/man3/X509_get_serialNumber.3 doc/man/man3/X509_get_subject_name.3 doc/man/man3/X509_get_version.3 doc/man/man3/X509_load_http.3 doc/man/man3/X509_new.3 doc/man/man3/X509_sign.3 doc/man/man3/X509_verify.3 doc/man/man3/X509_verify_cert.3 doc/man/man3/X509v3_get_ext_by_NID.3 doc/man/man3/b2i_PVK_bio_ex.3 doc/man/man3/d2i_PKCS8PrivateKey_bio.3 doc/man/man3/d2i_PrivateKey.3 doc/man/man3/d2i_RSAPrivateKey.3 doc/man/man3/d2i_SSL_SESSION.3 doc/man/man3/d2i_X509.3 doc/man/man3/i2d_CMS_bio_stream.3 doc/man/man3/i2d_PKCS7_bio_stream.3 doc/man/man3/i2d_re_X509_tbs.3 doc/man/man3/o2i_SCT_LIST.3 doc/man/man3/s2i_ASN1_IA5STRING.3
+2026-12-13T10:28:59.0285338Z rm -f doc/man/man5/config.5 doc/man/man5/fips_config.5 doc/man/man5/x509v3_config.5
+2026-12-13T10:28:59.0302877Z rm -f doc/man/man7/EVP_ASYM_CIPHER-RSA.7 doc/man/man7/EVP_ASYM_CIPHER-SM2.7 doc/man/man7/EVP_CIPHER-AES.7 doc/man/man7/EVP_CIPHER-ARIA.7 doc/man/man7/EVP_CIPHER-BLOWFISH.7 doc/man/man7/EVP_CIPHER-CAMELLIA.7 doc/man/man7/EVP_CIPHER-CAST.7 doc/man/man7/EVP_CIPHER-CHACHA.7 doc/man/man7/EVP_CIPHER-DES.7 doc/man/man7/EVP_CIPHER-IDEA.7 doc/man/man7/EVP_CIPHER-NULL.7 doc/man/man7/EVP_CIPHER-RC2.7 doc/man/man7/EVP_CIPHER-RC4.7 doc/man/man7/EVP_CIPHER-RC5.7 doc/man/man7/EVP_CIPHER-SEED.7 doc/man/man7/EVP_CIPHER-SM4.7 doc/man/man7/EVP_KDF-ARGON2.7 doc/man/man7/EVP_KDF-HKDF.7 doc/man/man7/EVP_KDF-HMAC-DRBG.7 doc/man/man7/EVP_KDF-KB.7 doc/man/man7/EVP_KDF-KRB5KDF.7 doc/man/man7/EVP_KDF-PBKDF1.7 doc/man/man7/EVP_KDF-PBKDF2.7 doc/man/man7/EVP_KDF-PKCS12KDF.7 doc/man/man7/EVP_KDF-PVKKDF.7 doc/man/man7/EVP_KDF-SCRYPT.7 doc/man/man7/EVP_KDF-SS.7 doc/man/man7/EVP_KDF-SSHKDF.7 doc/man/man7/EVP_KDF-TLS13_KDF.7 doc/man/man7/EVP_KDF-TLS1_PRF.7 doc/man/man7/EVP_KDF-X942-ASN1.7 doc/man/man7/EVP_KDF-X942-CONCAT.7 doc/man/man7/EVP_KDF-X963.7 doc/man/man7/EVP_KEM-EC.7 doc/man/man7/EVP_KEM-ML-KEM.7 doc/man/man7/EVP_KEM-RSA.7 doc/man/man7/EVP_KEM-X25519.7 doc/man/man7/EVP_KEYEXCH-DH.7 doc/man/man7/EVP_KEYEXCH-ECDH.7 doc/man/man7/EVP_KEYEXCH-X25519.7 doc/man/man7/EVP_MAC-BLAKE2.7 doc/man/man7/EVP_MAC-CMAC.7 doc/man/man7/EVP_MAC-GMAC.7 doc/man/man7/EVP_MAC-HMAC.7 doc/man/man7/EVP_MAC-KMAC.7 doc/man/man7/EVP_MAC-Poly1305.7 doc/man/man7/EVP_MAC-Siphash.7 doc/man/man7/EVP_MD-BLAKE2.7 doc/man/man7/EVP_MD-KECCAK.7 doc/man/man7/EVP_MD-MD2.7 doc/man/man7/EVP_MD-MD4.7 doc/man/man7/EVP_MD-MD5-SHA1.7 doc/man/man7/EVP_MD-MD5.7 doc/man/man7/EVP_MD-MDC2.7 doc/man/man7/EVP_MD-NULL.7 doc/man/man7/EVP_MD-RIPEMD160.7 doc/man/man7/EVP_MD-SHA1.7 doc/man/man7/EVP_MD-SHA2.7 doc/man/man7/EVP_MD-SHA3.7 doc/man/man7/EVP_MD-SHAKE.7 doc/man/man7/EVP_MD-SM3.7 doc/man/man7/EVP_MD-WHIRLPOOL.7 doc/man/man7/EVP_MD-common.7 doc/man/man7/EVP_PKEY-DH.7 doc/man/man7/EVP_PKEY-DSA.7 doc/man/man7/EVP_PKEY-EC.7 doc/man/man7/EVP_PKEY-FFC.7 doc/man/man7/EVP_PKEY-HMAC.7 doc/man/man7/EVP_PKEY-ML-DSA.7 doc/man/man7/EVP_PKEY-ML-KEM.7 doc/man/man7/EVP_PKEY-RSA.7 doc/man/man7/EVP_PKEY-SLH-DSA.7 doc/man/man7/EVP_PKEY-SM2.7 doc/man/man7/EVP_PKEY-X25519.7 doc/man/man7/EVP_RAND-CRNG-TEST.7 doc/man/man7/EVP_RAND-CTR-DRBG.7 doc/man/man7/EVP_RAND-HASH-DRBG.7 doc/man/man7/EVP_RAND-HMAC-DRBG.7 doc/man/man7/EVP_RAND-JITTER.7 doc/man/man7/EVP_RAND-SEED-SRC.7 doc/man/man7/EVP_RAND-TEST-RAND.7 doc/man/man7/EVP_RAND.7 doc/man/man7/EVP_SIGNATURE-DSA.7 doc/man/man7/EVP_SIGNATURE-ECDSA.7 doc/man/man7/EVP_SIGNATURE-ED25519.7 doc/man/man7/EVP_SIGNATURE-HMAC.7 doc/man/man7/EVP_SIGNATURE-ML-DSA.7 doc/man/man7/EVP_SIGNATURE-RSA.7 doc/man/man7/EVP_SIGNATURE-SLH-DSA.7 doc/man/man7/OSSL_PROVIDER-FIPS.7 doc/man/man7/OSSL_PROVIDER-base.7 doc/man/man7/OSSL_PROVIDER-default.7 doc/man/man7/OSSL_PROVIDER-legacy.7 doc/man/man7/OSSL_PROVIDER-null.7 doc/man/man7/OSSL_STORE-winstore.7 doc/man/man7/RAND.7 doc/man/man7/RSA-PSS.7 doc/man/man7/X25519.7 doc/man/man7/bio.7 doc/man/man7/ct.7 doc/man/man7/des_modes.7 doc/man/man7/evp.7 doc/man/man7/fips_module.7 doc/man/man7/life_cycle-cipher.7 doc/man/man7/life_cycle-digest.7 doc/man/man7/life_cycle-kdf.7 doc/man/man7/life_cycle-mac.7 doc/man/man7/life_cycle-pkey.7 doc/man/man7/life_cycle-rand.7 doc/man/man7/openssl-core.h.7 doc/man/man7/openssl-core_dispatch.h.7 doc/man/man7/openssl-core_names.h.7 doc/man/man7/openssl-env.7 doc/man/man7/openssl-glossary.7 doc/man/man7/openssl-qlog.7 doc/man/man7/openssl-quic-concurrency.7 doc/man/man7/openssl-quic.7 doc/man/man7/openssl-threads.7 doc/man/man7/openssl_user_macros.7 doc/man/man7/ossl-guide-introduction.7 doc/man/man7/ossl-guide-libcrypto-introduction.7 doc/man/man7/ossl-guide-libraries-introduction.7 doc/man/man7/ossl-guide-libssl-introduction.7 doc/man/man7/ossl-guide-migration.7 doc/man/man7/ossl-guide-quic-client-block.7 doc/man/man7/ossl-guide-quic-client-non-block.7 doc/man/man7/ossl-guide-quic-introduction.7 doc/man/man7/ossl-guide-quic-multi-stream.7 doc/man/man7/ossl-guide-quic-server-block.7 doc/man/man7/ossl-guide-quic-server-non-block.7 doc/man/man7/ossl-guide-tls-client-block.7 doc/man/man7/ossl-guide-tls-client-non-block.7 doc/man/man7/ossl-guide-tls-introduction.7 doc/man/man7/ossl-guide-tls-server-block.7 doc/man/man7/ossl_store-file.7 doc/man/man7/ossl_store.7 doc/man/man7/passphrase-encoding.7 doc/man/man7/property.7 doc/man/man7/provider-asym_cipher.7 doc/man/man7/provider-base.7 doc/man/man7/provider-cipher.7 doc/man/man7/provider-decoder.7 doc/man/man7/provider-digest.7 doc/man/man7/provider-encoder.7 doc/man/man7/provider-kdf.7 doc/man/man7/provider-kem.7 doc/man/man7/provider-keyexch.7 doc/man/man7/provider-keymgmt.7 doc/man/man7/provider-mac.7 doc/man/man7/provider-object.7 doc/man/man7/provider-rand.7 doc/man/man7/provider-signature.7 doc/man/man7/provider-skeymgmt.7 doc/man/man7/provider-storemgmt.7 doc/man/man7/provider.7 doc/man/man7/proxy-certificates.7 doc/man/man7/x509.7
+2026-12-13T10:28:59.0325196Z rm -f apps/openssl  providers/legacy.so  apps/CA.pl apps/tsget.pl tools/c_rehash util/shlib_wrap.sh util/wrap.pl
+2026-12-13T10:28:59.0343786Z rm -f OpenSSLConfigVersion.cmake crypto/params_idx.c exporters/OpenSSLConfigVersion.cmake exporters/openssl.pc include/crypto/bn_conf.h include/crypto/dso_conf.h include/internal/param_names.h include/openssl/asn1.h include/openssl/asn1t.h include/openssl/bio.h include/openssl/cmp.h include/openssl/cms.h include/openssl/comp.h include/openssl/conf.h include/openssl/core_names.h include/openssl/crmf.h include/openssl/crypto.h include/openssl/ct.h include/openssl/err.h include/openssl/ess.h include/openssl/fipskey.h include/openssl/lhash.h include/openssl/ocsp.h include/openssl/opensslv.h include/openssl/pkcs12.h include/openssl/pkcs7.h include/openssl/safestack.h include/openssl/srp.h include/openssl/ssl.h include/openssl/ui.h include/openssl/x509.h include/openssl/x509_acert.h include/openssl/x509_vfy.h include/openssl/x509v3.h openssl.pc OpenSSLConfig.cmake apps/CA.pl apps/progs.c apps/progs.h apps/tsget.pl builddata.pm crypto/aes/aesv8-armx.S crypto/aes/bsaes-armv8.S crypto/aes/vpaes-armv8.S crypto/arm64cpuid.S crypto/bn/armv8-mont.S crypto/buildinf.h crypto/chacha/chacha-armv8-sve.S crypto/chacha/chacha-armv8.S crypto/ec/ecp_nistz256-armv8.S crypto/ec/ecp_sm2p256-armv8.S crypto/md5/md5-aarch64.S crypto/modes/aes-gcm-armv8-unroll8_64.S crypto/modes/aes-gcm-armv8_64.S crypto/modes/ghashv8-armx.S crypto/params_idx.c crypto/poly1305/poly1305-armv8.S crypto/sha/keccak1600-armv8.S crypto/sha/sha1-armv8.S crypto/sha/sha256-armv8.S crypto/sha/sha512-armv8.S crypto/sm3/sm3-armv8.S crypto/sm4/sm4-armv8.S crypto/sm4/vpsm4-armv8.S crypto/sm4/vpsm4_ex-armv8.S doc/man1/openssl-asn1parse.pod doc/man1/openssl-ca.pod doc/man1/openssl-ciphers.pod doc/man1/openssl-cmds.pod doc/man1/openssl-cmp.pod doc/man1/openssl-cms.pod doc/man1/openssl-crl.pod doc/man1/openssl-crl2pkcs7.pod doc/man1/openssl-dgst.pod doc/man1/openssl-dhparam.pod doc/man1/openssl-dsa.pod doc/man1/openssl-dsaparam.pod doc/man1/openssl-ec.pod doc/man1/openssl-ecparam.pod doc/man1/openssl-enc.pod doc/man1/openssl-engine.pod doc/man1/openssl-errstr.pod doc/man1/openssl-fipsinstall.pod doc/man1/openssl-gendsa.pod doc/man1/openssl-genpkey.pod doc/man1/openssl-genrsa.pod doc/man1/openssl-info.pod doc/man1/openssl-kdf.pod doc/man1/openssl-list.pod doc/man1/openssl-mac.pod doc/man1/openssl-nseq.pod doc/man1/openssl-ocsp.pod doc/man1/openssl-passwd.pod doc/man1/openssl-pkcs12.pod doc/man1/openssl-pkcs7.pod doc/man1/openssl-pkcs8.pod doc/man1/openssl-pkey.pod doc/man1/openssl-pkeyparam.pod doc/man1/openssl-pkeyutl.pod doc/man1/openssl-prime.pod doc/man1/openssl-rand.pod doc/man1/openssl-rehash.pod doc/man1/openssl-req.pod doc/man1/openssl-rsa.pod doc/man1/openssl-rsautl.pod doc/man1/openssl-s_client.pod doc/man1/openssl-s_server.pod doc/man1/openssl-s_time.pod doc/man1/openssl-sess_id.pod doc/man1/openssl-skeyutl.pod doc/man1/openssl-smime.pod doc/man1/openssl-speed.pod doc/man1/openssl-spkac.pod doc/man1/openssl-srp.pod doc/man1/openssl-storeutl.pod doc/man1/openssl-ts.pod doc/man1/openssl-verify.pod doc/man1/openssl-version.pod doc/man1/openssl-x509.pod doc/man7/openssl_user_macros.pod exporters/OpenSSLConfig.cmake exporters/libcrypto.pc exporters/libssl.pc installdata.pm libcrypto.pc libssl.pc providers/common/der/der_digests_gen.c providers/common/der/der_dsa_gen.c providers/common/der/der_ec_gen.c providers/common/der/der_ecx_gen.c providers/common/der/der_ml_dsa_gen.c providers/common/der/der_rsa_gen.c providers/common/der/der_slh_dsa_gen.c providers/common/der/der_sm2_gen.c providers/common/der/der_wrap_gen.c providers/common/include/prov/der_digests.h providers/common/include/prov/der_dsa.h providers/common/include/prov/der_ec.h providers/common/include/prov/der_ecx.h providers/common/include/prov/der_ml_dsa.h providers/common/include/prov/der_rsa.h providers/common/include/prov/der_slh_dsa.h providers/common/include/prov/der_sm2.h providers/common/include/prov/der_wrap.h providers/legacy.ld tools/c_rehash util/shlib_wrap.sh util/wrap.pl
+2026-12-13T10:28:59.0358391Z find . -name '*.d' \! -name '.*' \! -type d -exec rm -f {} \;
+2026-12-13T10:28:59.0358828Z find . -name '*.o' \! -name '.*' \! -type d -exec rm -f {} \;
+2026-12-13T10:28:59.0359163Z rm -f core
+2026-12-13T10:28:59.0359394Z rm -f tags TAGS doc-nits md-nits
+2026-12-13T10:28:59.0359667Z rm -f -r ./test-runs
+2026-12-13T10:28:59.0359923Z rm -f providers/fips*.new
+2026-12-13T10:28:59.0360210Z find . -type l \! -name '.*' -exec rm -f {} \;
+2026-12-13T10:28:59.0360543Z OpenSSL for arm64-v8a is up to date
+2026-12-13T10:28:59.0395101Z ##[group]Run if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+2026-12-13T10:28:59.0395701Z [36;1mif [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then[0m
+2026-12-13T10:28:59.0396115Z [36;1m  if [ "$GITHUB_REF_TYPE" = "tag" ]; then[0m
+2026-12-13T10:28:59.0396539Z [36;1m    echo "::error::release tag, but the signing secrets are not set"[0m
+2026-12-13T10:28:59.0396929Z [36;1m    exit 1[0m
+2026-12-13T10:28:59.0397138Z [36;1m  fi[0m
+2026-12-13T10:28:59.0397520Z [36;1m  echo "::warning::signing secrets not set: the APK is unsigned and cannot be installed"[0m
+2026-12-13T10:28:59.0397971Z [36;1m  exit 0[0m
+2026-12-13T10:28:59.0398180Z [36;1mfi[0m
+2026-12-13T10:28:59.0398384Z [36;1mumask 077[0m
+2026-12-13T10:28:59.0398736Z [36;1mprintf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"[0m
+2026-12-13T10:28:59.0399338Z [36;1m# keystore.properties is read with java.util.Properties: a backslash must be doubled[0m
+2026-12-13T10:28:59.0399874Z [36;1mesc() { printf '%s' "$1" | sed 's/\\/\\\\/g'; }[0m
+2026-12-13T10:28:59.0400337Z [36;1m{[0m
+2026-12-13T10:28:59.0400581Z [36;1m  echo "storeFile=$RUNNER_TEMP/release.jks"[0m
+2026-12-13T10:28:59.0400967Z [36;1m  echo "storePassword=$(esc "$KEYSTORE_PASSWORD")"[0m
+2026-12-13T10:28:59.0401554Z [36;1m  echo "keyAlias=$(esc "$KEY_ALIAS")"[0m
+2026-12-13T10:28:59.0401924Z [36;1m  echo "keyPassword=$(esc "$KEYSTORE_PASSWORD")"[0m
+2026-12-13T10:28:59.0402265Z [36;1m} > keystore.properties[0m
+2026-12-13T10:28:59.0402818Z [36;1mkeytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null \[0m
+2026-12-13T10:28:59.0403537Z [36;1m  || { echo "::error::the keystore, its password or the alias is wrong"; exit 1; }[0m
+2026-12-13T10:28:59.0446094Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:28:59.0446504Z env:
+2026-12-13T10:28:59.0447048Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:59.0447946Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:59.0448661Z   MAVEN_ARGS: -ntp
+2026-12-13T10:28:59.0449168Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:28:59.0477663Z   KEYSTORE_BASE64: ***
+2026-12-13T10:28:59.0478052Z   KEYSTORE_PASSWORD: ***
+2026-12-13T10:28:59.0478308Z   KEY_ALIAS: i2pd-hardened
+2026-12-13T10:28:59.0478546Z ##[endgroup]
+2026-12-13T10:28:59.5493967Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-13T10:28:59.5494305Z with:
+2026-12-13T10:28:59.5494512Z   cache-disabled: false
+2026-12-13T10:28:59.5494747Z   cache-read-only: true
+2026-12-13T10:28:59.5494986Z   cache-write-only: false
+2026-12-13T10:28:59.5495238Z   cache-overwrite-existing: false
+2026-12-13T10:28:59.5495521Z   cache-cleanup: on-success
+2026-12-13T10:28:59.5495818Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-13T10:28:59.5496148Z   add-job-summary: always
+2026-12-13T10:28:59.5496412Z   add-job-summary-as-pr-comment: never
+2026-12-13T10:28:59.5496707Z   dependency-graph: disabled
+2026-12-13T10:28:59.5497049Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-13T10:28:59.5497419Z   dependency-graph-continue-on-failure: true
+2026-12-13T10:28:59.5497728Z   build-scan-publish: false
+2026-12-13T10:28:59.5497983Z   validate-wrappers: true
+2026-12-13T10:28:59.5498238Z   allow-snapshot-wrappers: false
+2026-12-13T10:28:59.5498549Z   gradle-home-cache-strict-match: false
+2026-12-13T10:28:59.5498842Z   workflow-job-context: null
+2026-12-13T10:28:59.5501651Z   github-token: ***
+2026-12-13T10:28:59.5501878Z env:
+2026-12-13T10:28:59.5502187Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:59.5502693Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:28:59.5503087Z   MAVEN_ARGS: -ntp
+2026-12-13T10:28:59.5503390Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:28:59.5503738Z ##[endgroup]
+2026-12-13T10:28:59.8904624Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-13T10:28:59.8907406Z ##[group]Restore Gradle state from cache
+2026-12-13T10:28:59.9629333Z Cache hit for: gradle-home-v1|Linux-X64|build[2fc0a09476efd364ce9424e306ee7a11]-5dd2c2eef32938ec531ed551b4a9ee0e93235577
+2026-12-13T10:29:00.2841093Z Received 29395950 of 29395950 (100.0%), 103.1 MBs/sec
+2026-12-13T10:29:00.2843123Z Cache Size: ~28 MB (29395950 B)
+2026-12-13T10:29:00.2869493Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a639b126-bd63-46db-aa05-642d568c1bca/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:00.4156248Z Cache restored successfully
+2026-12-13T10:29:00.4172648Z Restored cache entry with key gradle-home-v1|Linux-X64|build[2fc0a09476efd364ce9424e306ee7a11]-5dd2c2eef32938ec531ed551b4a9ee0e93235577 to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 525ms
+2026-12-13T10:29:00.5033322Z Cache hit for: gradle-transforms-v1-3632370170afda43cee528faecad495c
+2026-12-13T10:29:00.5060009Z Cache hit for: gradle-groovy-dsl-v1-a89803aab5f9f9674c4266ce38a7e689
+2026-12-13T10:29:00.5066197Z Cache hit for: gradle-wrapper-zips-v1-ef43a8e2ea38ce83c4462b7d7ca3782b
+2026-12-13T10:29:00.5113997Z Cache hit for: gradle-dependencies-v1-4987a666e9cd5c856ba15d88234ebce9
+2026-12-13T10:29:00.5117308Z Cache hit for: gradle-instrumented-jars-v1-86aa9b93a99c03b68189570112ad8dae
+2026-12-13T10:29:00.5120587Z Cache hit for: gradle-kotlin-dsl-v1-f05f5931d14db3f04d68ab2cb603a9a4
+2026-12-13T10:29:00.5858596Z Received 68742 of 68742 (100.0%), 1.5 MBs/sec
+2026-12-13T10:29:00.5859316Z Cache Size: ~0 MB (68742 B)
+2026-12-13T10:29:00.6918893Z Received 120540 of 120540 (100.0%), 0.9 MBs/sec
+2026-12-13T10:29:00.6919576Z Cache Size: ~0 MB (120540 B)
+2026-12-13T10:29:00.6972370Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ea85301c-b82d-4545-92fe-d4295d025461/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:00.7647025Z Cache restored successfully
+2026-12-13T10:29:00.7782125Z Restored cache entry with key gradle-instrumented-jars-v1-86aa9b93a99c03b68189570112ad8dae to /home/runner/.gradle/caches/jars-*/*/ in 359ms
+2026-12-13T10:29:00.8132524Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8e08d854-0aba-458d-b216-5635e22a343b/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:00.8479601Z Received 110087 of 110087 (100.0%), 0.5 MBs/sec
+2026-12-13T10:29:00.8480337Z Cache Size: ~0 MB (110087 B)
+2026-12-13T10:29:00.8674933Z Cache restored successfully
+2026-12-13T10:29:00.8983546Z Restored cache entry with key gradle-kotlin-dsl-v1-f05f5931d14db3f04d68ab2cb603a9a4 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 480ms
+2026-12-13T10:29:01.4972679Z [command]/usr/bin/tar -xf /home/runner/work/_temp/5a80191b-7d45-46cc-b942-e815052f749c/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:01.5760787Z Received 92274688 of 150670454 (61.2%), 84.3 MBs/sec
+2026-12-13T10:29:01.5761635Z Received 121634816 of 318006854 (38.2%), 114.6 MBs/sec
+2026-12-13T10:29:01.6183093Z Cache restored successfully
+2026-12-13T10:29:01.6186415Z Received 41943040 of 128326513 (32.7%), 39.2 MBs/sec
+2026-12-13T10:29:01.7048640Z Restored cache entry with key gradle-groovy-dsl-v1-a89803aab5f9f9674c4266ce38a7e689 to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 1286ms
+2026-12-13T10:29:02.2039659Z Received 150670454 of 150670454 (100.0%), 85.9 MBs/sec
+2026-12-13T10:29:02.2041790Z Cache Size: ~144 MB (150670454 B)
+2026-12-13T10:29:02.3118347Z [command]/usr/bin/tar -xf /home/runner/work/_temp/74fd3efe-107a-4823-8769-c9ebcfa29eb0/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:02.4056530Z Received 128326513 of 128326513 (100.0%), 67.7 MBs/sec
+2026-12-13T10:29:02.4057596Z Cache Size: ~122 MB (128326513 B)
+2026-12-13T10:29:02.5697453Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2ace7763-fa2e-4fbc-a2cd-5600506b506f/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:02.5979009Z Received 268435456 of 318006854 (84.4%), 125.9 MBs/sec
+2026-12-13T10:29:02.8614645Z Received 318006854 of 318006854 (100.0%), 132.1 MBs/sec
+2026-12-13T10:29:02.8622426Z Cache Size: ~303 MB (318006854 B)
+2026-12-13T10:29:02.8702998Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6d00981a-756a-4563-9bfe-34b9e01e0675/cache.tzst -P -C /home/runner/work/i2pd-hardened-android/i2pd-hardened-android --use-compress-program unzstd
+2026-12-13T10:29:02.8871996Z Cache restored successfully
+2026-12-13T10:29:02.8985538Z Restored cache entry with key gradle-wrapper-zips-v1-ef43a8e2ea38ce83c4462b7d7ca3782b to /home/runner/.gradle/wrapper/dists/gradle-9.7.1-bin/1w1c7tv4s851m17nbqdsro2tv in 2481ms
+2026-12-13T10:29:03.7620898Z Cache restored successfully
+2026-12-13T10:29:03.7782840Z Restored cache entry with key gradle-dependencies-v1-4987a666e9cd5c856ba15d88234ebce9 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 3359ms
+2026-12-13T10:29:04.5492596Z Cache restored successfully
+2026-12-13T10:29:04.5564543Z Restored cache entry with key gradle-transforms-v1-3632370170afda43cee528faecad495c to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 4137ms
+2026-12-13T10:29:04.5885532Z ##[endgroup]
+2026-12-13T10:29:04.8592106Z ##[group]All Gradle Wrapper jars are valid
+2026-12-13T10:29:04.8593309Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-13T10:29:04.8594255Z   7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d gradle/wrapper/gradle-wrapper.jar
+2026-12-13T10:29:04.8595437Z ##[endgroup]
+2026-12-13T10:29:05.0387993Z ##[group]Run ./gradlew --no-daemon assembleRelease testDebugUnitTest lintRelease
+2026-12-13T10:29:05.0388717Z [36;1m./gradlew --no-daemon assembleRelease testDebugUnitTest lintRelease[0m
+2026-12-13T10:29:05.0430719Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:29:05.0431028Z env:
+2026-12-13T10:29:05.0431486Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:29:05.0432055Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:29:05.0432504Z   MAVEN_ARGS: -ntp
+2026-12-13T10:29:05.0432850Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:29:05.0433286Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-13T10:29:05.0433676Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-13T10:29:05.0434023Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-13T10:29:05.0434373Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-13T10:29:05.0434904Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-13T10:29:05.0435441Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-13T10:29:05.0435811Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-13T10:29:05.0436150Z ##[endgroup]
+2026-12-13T10:29:06.2032786Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-13T10:29:07.6014449Z Daemon will be stopped at the end of the build 
+2026-12-13T10:29:19.1062739Z > Task :config:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-13T10:29:19.1128976Z > Task :daemon:preBuild UP-TO-DATE
+2026-12-13T10:29:19.1152210Z > Task :app:preBuild UP-TO-DATE
+2026-12-13T10:29:19.1162123Z > Task :daemon-api:preBuild UP-TO-DATE
+2026-12-13T10:29:19.1191078Z > Task :daemon:preReleaseBuild UP-TO-DATE
+2026-12-13T10:29:19.1191946Z > Task :daemon-api:preReleaseBuild UP-TO-DATE
+2026-12-13T10:29:19.1192579Z > Task :app:preReleaseBuild UP-TO-DATE
+2026-12-13T10:29:19.4054464Z > Task :config:compileKotlin FROM-CACHE
+2026-12-13T10:29:19.4132106Z > Task :config:compileJava NO-SOURCE
+2026-12-13T10:29:19.4192063Z > Task :config:processResources NO-SOURCE
+2026-12-13T10:29:19.4195275Z > Task :config:classes UP-TO-DATE
+2026-12-13T10:29:19.4222052Z > Task :daemon:mergeReleaseJniLibFolders
+2026-12-13T10:29:19.4244284Z > Task :app:mergeReleaseJniLibFolders
+2026-12-13T10:29:19.4256356Z > Task :daemon-api:mergeReleaseJniLibFolders
+2026-12-13T10:29:19.4365052Z > Task :native:preBuild UP-TO-DATE
+2026-12-13T10:29:19.4422013Z > Task :native:preReleaseBuild UP-TO-DATE
+2026-12-13T10:29:19.4428610Z > Task :daemon:mergeReleaseNativeLibs NO-SOURCE
+2026-12-13T10:29:19.4480135Z > Task :daemon-api:mergeReleaseNativeLibs NO-SOURCE
+2026-12-13T10:29:19.4521272Z > Task :daemon-api:copyReleaseJniLibsProjectOnly
+2026-12-13T10:29:19.4551907Z > Task :service:preBuild UP-TO-DATE
+2026-12-13T10:29:19.4563758Z > Task :service:preReleaseBuild UP-TO-DATE
+2026-12-13T10:29:19.4652224Z > Task :daemon:copyReleaseJniLibsProjectOnly
+2026-12-13T10:29:19.5022974Z > Task :daemon:generateReleaseResources FROM-CACHE
+2026-12-13T10:29:19.5029373Z > Task :service:mergeReleaseJniLibFolders
+2026-12-13T10:29:19.5030170Z > Task :service:mergeReleaseNativeLibs NO-SOURCE
+2026-12-13T10:29:19.5030751Z > Task :service:copyReleaseJniLibsProjectOnly
+2026-12-13T10:29:19.5031512Z > Task :daemon:packageReleaseResources FROM-CACHE
+2026-12-13T10:29:19.5032421Z > Task :daemon:processReleaseNavigationResources FROM-CACHE
+2026-12-13T10:29:19.5033145Z > Task :config:jar
+2026-12-13T10:29:19.6015635Z > Task :service:generateReleaseResources FROM-CACHE
+2026-12-13T10:29:19.6016638Z > Task :daemon-api:compileReleaseAidl FROM-CACHE
+2026-12-13T10:29:19.6017654Z > Task :daemon-api:generateReleaseResources FROM-CACHE
+2026-12-13T10:29:19.6018819Z > Task :daemon-api:packageReleaseResources FROM-CACHE
+2026-12-13T10:29:19.6020276Z > Task :daemon-api:processReleaseNavigationResources FROM-CACHE
+2026-12-13T10:29:19.6021603Z > Task :service:packageReleaseResources FROM-CACHE
+2026-12-13T10:29:19.6033890Z > Task :service:processReleaseNavigationResources FROM-CACHE
+2026-12-13T10:29:22.2047531Z > Task :daemon-api:parseReleaseLocalResources FROM-CACHE
+2026-12-13T10:29:22.3032779Z > Task :service:parseReleaseLocalResources FROM-CACHE
+2026-12-13T10:29:22.3072047Z > Task :daemon-api:generateReleaseRFile FROM-CACHE
+2026-12-13T10:29:22.3098473Z > Task :service:generateReleaseRFile FROM-CACHE
+2026-12-13T10:29:22.3152108Z > Task :daemon:parseReleaseLocalResources FROM-CACHE
+2026-12-13T10:29:22.3182143Z > Task :service:javaPreCompileRelease FROM-CACHE
+2026-12-13T10:29:22.3212237Z > Task :daemon:generateReleaseRFile FROM-CACHE
+2026-12-13T10:29:22.3230684Z > Task :daemon:javaPreCompileRelease FROM-CACHE
+2026-12-13T10:29:22.3231608Z > Task :daemon:extractReleaseSupportedLocales FROM-CACHE
+2026-12-13T10:29:22.3232375Z > Task :service:extractReleaseSupportedLocales FROM-CACHE
+2026-12-13T10:29:22.3233572Z > Task :daemon:prepareReleaseArtProfile
+2026-12-13T10:29:22.3234195Z > Task :service:prepareReleaseArtProfile
+2026-12-13T10:29:22.3234804Z > Task :daemon:writeReleaseAarMetadata
+2026-12-13T10:29:22.3235399Z > Task :service:writeReleaseAarMetadata
+2026-12-13T10:29:22.3235962Z > Task :daemon:extractDeepLinksRelease FROM-CACHE
+2026-12-13T10:29:22.4033180Z > Task :daemon:processReleaseManifest FROM-CACHE
+2026-12-13T10:29:22.4042027Z > Task :service:extractDeepLinksRelease FROM-CACHE
+2026-12-13T10:29:22.4042928Z > Task :service:processReleaseManifest FROM-CACHE
+2026-12-13T10:29:22.4043556Z > Task :daemon:mapReleaseSourceSetPaths
+2026-12-13T10:29:22.4044028Z > Task :daemon:compileReleaseLibraryResources FROM-CACHE
+2026-12-13T10:29:22.4044435Z > Task :service:mapReleaseSourceSetPaths
+2026-12-13T10:29:22.4044828Z > Task :service:compileReleaseLibraryResources FROM-CACHE
+2026-12-13T10:29:22.4045230Z > Task :daemon:generateReleaseAssets UP-TO-DATE
+2026-12-13T10:29:22.4045636Z > Task :daemon-api:compileReleaseKotlin FROM-CACHE
+2026-12-13T10:29:22.5058055Z > Task :daemon-api:javaPreCompileRelease FROM-CACHE
+2026-12-13T10:29:22.5077687Z > Task :daemon:mergeReleaseAssets
+2026-12-13T10:29:22.5082185Z > Task :service:generateReleaseAssets UP-TO-DATE
+2026-12-13T10:29:22.5095839Z > Task :service:mergeReleaseAssets
+2026-12-13T10:29:22.5122879Z > Task :daemon:extractProguardFiles
+2026-12-13T10:29:22.5134554Z > Task :daemon:prepareLintJarForPublish
+2026-12-13T10:29:22.5138144Z > Task :service:extractProguardFiles
+2026-12-13T10:29:22.6023005Z > Task :service:prepareLintJarForPublish
+2026-12-13T10:29:22.6024451Z > Task :service:extractDeepLinksForAarRelease FROM-CACHE
+2026-12-13T10:29:22.6032124Z > Task :daemon:extractDeepLinksForAarRelease FROM-CACHE
+2026-12-13T10:29:22.6077411Z > Task :daemon:writeReleaseLintModelMetadata
+2026-12-13T10:29:22.6119061Z > Task :service:writeReleaseLintModelMetadata
+2026-12-13T10:29:22.6172869Z > Task :daemon:stripReleaseDebugSymbols NO-SOURCE
+2026-12-13T10:29:22.6219688Z > Task :daemon:copyReleaseJniLibsProjectAndLocalJars
+2026-12-13T10:29:22.6265172Z > Task :service:stripReleaseDebugSymbols NO-SOURCE
+2026-12-13T10:29:22.7025509Z > Task :service:copyReleaseJniLibsProjectAndLocalJars
+2026-12-13T10:29:22.7038483Z > Task :daemon:preDebugBuild UP-TO-DATE
+2026-12-13T10:29:22.7061625Z > Task :daemon:extractDebugSupportedLocales FROM-CACHE
+2026-12-13T10:29:22.7089863Z > Task :service:preDebugBuild UP-TO-DATE
+2026-12-13T10:29:22.7110309Z > Task :service:extractDebugSupportedLocales FROM-CACHE
+2026-12-13T10:29:22.7152351Z > Task :daemon:processDebugNavigationResources FROM-CACHE
+2026-12-13T10:29:22.7212209Z > Task :service:processDebugNavigationResources FROM-CACHE
+2026-12-13T10:29:22.7232304Z > Task :daemon:generateDebugResources FROM-CACHE
+2026-12-13T10:29:22.7279934Z > Task :daemon:packageDebugResources FROM-CACHE
+2026-12-13T10:29:22.7291903Z > Task :daemon:parseDebugLocalResources FROM-CACHE
+2026-12-13T10:29:22.7306583Z > Task :daemon:generateDebugRFile FROM-CACHE
+2026-12-13T10:29:22.7336946Z > Task :daemon:javaPreCompileDebug FROM-CACHE
+2026-12-13T10:29:22.8052512Z > Task :service:generateDebugResources FROM-CACHE
+2026-12-13T10:29:22.8053976Z > Task :service:packageDebugResources FROM-CACHE
+2026-12-13T10:29:22.8091974Z > Task :service:parseDebugLocalResources FROM-CACHE
+2026-12-13T10:29:22.8113099Z > Task :service:generateDebugRFile FROM-CACHE
+2026-12-13T10:29:22.8141982Z > Task :service:javaPreCompileDebug FROM-CACHE
+2026-12-13T10:29:22.8152331Z > Task :app:generateReleaseBuildConfig FROM-CACHE
+2026-12-13T10:29:22.9030218Z > Task :app:checkReleaseDuplicateClasses
+2026-12-13T10:29:22.9052445Z > Task :daemon:writeDebugAarMetadata
+2026-12-13T10:29:22.9079574Z > Task :service:writeDebugAarMetadata
+2026-12-13T10:29:22.9112018Z > Task :daemon:extractDeepLinksDebug FROM-CACHE
+2026-12-13T10:29:22.9142028Z > Task :app:extractReleaseSupportedLocales FROM-CACHE
+2026-12-13T10:29:22.9171964Z > Task :daemon:processDebugManifest FROM-CACHE
+2026-12-13T10:29:22.9201951Z > Task :app:mapReleaseSourceSetPaths
+2026-12-13T10:29:23.0042655Z > Task :service:extractDeepLinksDebug FROM-CACHE
+2026-12-13T10:29:23.0102315Z > Task :service:processDebugManifest FROM-CACHE
+2026-12-13T10:29:23.0132108Z > Task :app:generateReleaseResources FROM-CACHE
+2026-12-13T10:29:23.0162035Z > Task :daemon:mapDebugSourceSetPaths
+2026-12-13T10:29:23.0232087Z > Task :daemon:compileDebugLibraryResources FROM-CACHE
+2026-12-13T10:29:23.0261984Z > Task :app:javaPreCompileRelease FROM-CACHE
+2026-12-13T10:29:23.0291955Z > Task :service:mapDebugSourceSetPaths
+2026-12-13T10:29:23.0308818Z > Task :service:compileDebugLibraryResources FROM-CACHE
+2026-12-13T10:29:23.0332071Z > Task :daemon:preDebugUnitTestBuild UP-TO-DATE
+2026-12-13T10:29:23.0362079Z > Task :app:createReleaseCompatibleScreenManifests
+2026-12-13T10:29:23.0391976Z > Task :daemon:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-13T10:29:23.0392687Z > Task :service:preDebugUnitTestBuild UP-TO-DATE
+2026-12-13T10:29:23.0393363Z > Task :service:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-13T10:29:23.0394040Z > Task :app:extractDeepLinksRelease FROM-CACHE
+2026-12-13T10:29:23.0394618Z > Task :app:extractProguardFiles
+2026-12-13T10:29:23.0395143Z > Task :app:mergeReleaseStartupProfile
+2026-12-13T10:29:23.0395705Z > Task :app:generateReleaseAssets UP-TO-DATE
+2026-12-13T10:29:23.2014723Z > Task :app:extractReleaseVersionControlInfo
+2026-12-13T10:29:23.2041093Z > Task :app:validateSigningRelease
+2026-12-13T10:29:23.2042237Z > Task :app:writeReleaseAppMetadata
+2026-12-13T10:29:23.2043071Z > Task :app:writeReleaseSigningConfigVersions
+2026-12-13T10:29:23.2043907Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-13T10:29:23.2044719Z > Task :app:generateDebugBuildConfig FROM-CACHE
+2026-12-13T10:29:23.2045669Z > Task :app:extractDebugSupportedLocales FROM-CACHE
+2026-12-13T10:29:23.2046501Z > Task :app:mapDebugSourceSetPaths
+2026-12-13T10:29:23.2047297Z > Task :app:generateDebugResources FROM-CACHE
+2026-12-13T10:29:23.2048095Z > Task :app:javaPreCompileDebug FROM-CACHE
+2026-12-13T10:29:23.2049006Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-13T10:29:23.2049946Z > Task :app:extractDeepLinksDebug FROM-CACHE
+2026-12-13T10:29:23.2050828Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-13T10:29:23.2051919Z > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-13T10:29:23.9042683Z > Task :daemon-api:compileReleaseJavaWithJavac FROM-CACHE
+2026-12-13T10:29:24.0022923Z > Task :daemon-api:mergeReleaseGeneratedProguardFiles
+2026-12-13T10:29:24.0045775Z > Task :daemon-api:exportReleaseConsumerProguardFiles
+2026-12-13T10:29:24.0102202Z > Task :daemon-api:extractReleaseSupportedLocales FROM-CACHE
+2026-12-13T10:29:24.0142170Z > Task :daemon-api:prepareReleaseArtProfile
+2026-12-13T10:29:24.0181767Z > Task :daemon-api:bundleLibCompileToJarRelease
+2026-12-13T10:29:24.0192190Z > Task :daemon-api:writeReleaseAarMetadata
+2026-12-13T10:29:24.0193201Z > Task :daemon-api:extractDeepLinksRelease FROM-CACHE
+2026-12-13T10:29:24.0201980Z > Task :daemon-api:processReleaseManifest FROM-CACHE
+2026-12-13T10:29:24.0203241Z > Task :daemon-api:mapReleaseSourceSetPaths
+2026-12-13T10:29:24.0204069Z > Task :daemon-api:compileReleaseLibraryResources FROM-CACHE
+2026-12-13T10:29:24.0204874Z > Task :daemon-api:bundleLibRuntimeToJarRelease
+2026-12-13T10:29:24.0205575Z > Task :daemon-api:processReleaseJavaRes
+2026-12-13T10:29:24.0206258Z > Task :daemon-api:generateReleaseAssets UP-TO-DATE
+2026-12-13T10:29:24.0206944Z > Task :daemon-api:mergeReleaseAssets
+2026-12-13T10:29:24.1042378Z > Task :daemon-api:createFullJarRelease
+2026-12-13T10:29:24.1062174Z > Task :daemon-api:extractProguardFiles
+2026-12-13T10:29:24.4021158Z > Task :daemon-api:generateReleaseLintModel
+2026-12-13T10:29:24.4073004Z > Task :daemon-api:prepareLintJarForPublish
+2026-12-13T10:29:24.4102076Z > Task :daemon-api:checkReleaseAarMetadata
+2026-12-13T10:29:24.4162085Z > Task :daemon-api:extractDeepLinksForAarRelease FROM-CACHE
+2026-12-13T10:29:24.5042953Z > Task :daemon-api:extractReleaseAnnotations FROM-CACHE
+2026-12-13T10:29:24.5102406Z > Task :daemon-api:mergeReleaseConsumerProguardFiles
+2026-12-13T10:29:24.5112127Z > Task :daemon-api:writeReleaseLintModelMetadata
+2026-12-13T10:29:24.5142669Z > Task :daemon-api:lintVitalAnalyzeRelease FROM-CACHE
+2026-12-13T10:29:24.5171786Z > Task :daemon-api:generateReleaseLintVitalModel
+2026-12-13T10:29:24.5199584Z > Task :daemon-api:stripReleaseDebugSymbols NO-SOURCE
+2026-12-13T10:29:24.5252168Z > Task :daemon-api:copyReleaseJniLibsProjectAndLocalJars
+2026-12-13T10:29:24.5281900Z > Task :daemon-api:mergeReleaseResources FROM-CACHE
+2026-12-13T10:29:24.5282601Z > Task :daemon-api:verifyReleaseResources FROM-CACHE
+2026-12-13T10:29:24.5283234Z > Task :daemon-api:preDebugBuild UP-TO-DATE
+2026-12-13T10:29:24.5283902Z > Task :daemon-api:extractDebugSupportedLocales FROM-CACHE
+2026-12-13T10:29:24.5284647Z > Task :daemon-api:processDebugNavigationResources FROM-CACHE
+2026-12-13T10:29:24.6106297Z > Task :daemon-api:compileDebugAidl FROM-CACHE
+2026-12-13T10:29:24.6148722Z > Task :daemon-api:generateDebugResources FROM-CACHE
+2026-12-13T10:29:24.6221943Z > Task :daemon-api:packageDebugResources FROM-CACHE
+2026-12-13T10:29:24.6259751Z > Task :daemon-api:parseDebugLocalResources FROM-CACHE
+2026-12-13T10:29:24.6286075Z > Task :daemon-api:generateDebugRFile FROM-CACHE
+2026-12-13T10:29:24.7013400Z > Task :daemon-api:compileDebugKotlin FROM-CACHE
+2026-12-13T10:29:24.7022118Z > Task :daemon-api:javaPreCompileDebug FROM-CACHE
+2026-12-13T10:29:24.7028644Z > Task :daemon-api:compileDebugJavaWithJavac FROM-CACHE
+2026-12-13T10:29:24.7029443Z > Task :daemon-api:writeDebugAarMetadata
+2026-12-13T10:29:24.7031980Z > Task :daemon-api:mergeReleaseJavaResource
+2026-12-13T10:29:24.7032403Z > Task :daemon-api:bundleLibCompileToJarDebug
+2026-12-13T10:29:24.7032925Z > Task :daemon-api:extractDeepLinksDebug FROM-CACHE
+2026-12-13T10:29:24.7033393Z > Task :daemon-api:syncReleaseLibJars FROM-CACHE
+2026-12-13T10:29:24.7033815Z > Task :daemon-api:bundleReleaseLocalLintAar
+2026-12-13T10:29:24.8036396Z > Task :daemon-api:bundleReleaseAar
+2026-12-13T10:29:24.8048304Z > Task :daemon-api:assembleRelease
+2026-12-13T10:29:24.8063791Z > Task :daemon-api:processDebugManifest FROM-CACHE
+2026-12-13T10:29:24.8101963Z > Task :daemon-api:mapDebugSourceSetPaths
+2026-12-13T10:29:24.8103609Z > Task :daemon-api:compileDebugLibraryResources FROM-CACHE
+2026-12-13T10:29:24.8134258Z > Task :daemon-api:bundleLibRuntimeToJarDebug
+2026-12-13T10:29:24.8165687Z > Task :daemon-api:processDebugJavaRes
+2026-12-13T10:29:24.8191959Z > Task :daemon-api:preDebugUnitTestBuild UP-TO-DATE
+2026-12-13T10:29:24.9022621Z > Task :daemon-api:generateDebugUnitTestStubRFile FROM-CACHE
+2026-12-13T10:29:24.9042104Z > Task :daemon-api:compileDebugUnitTestKotlin NO-SOURCE
+2026-12-13T10:29:24.9052284Z > Task :daemon-api:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-13T10:29:24.9053332Z > Task :daemon-api:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-13T10:29:24.9054344Z > Task :daemon-api:processDebugUnitTestJavaRes NO-SOURCE
+2026-12-13T10:29:24.9055233Z > Task :daemon-api:testDebugUnitTest NO-SOURCE
+2026-12-13T10:29:24.9056401Z > Task :daemon-api:lintAnalyzeRelease FROM-CACHE
+2026-12-13T10:29:24.9057304Z > Task :daemon-api:generateReleaseLintReportModel
+2026-12-13T10:29:24.9058212Z > Task :native:configureNdkBuildRelease[arm64-v8a]
+2026-12-13T10:29:27.4014467Z > Task :daemon-api:lintReportRelease
+2026-12-13T10:29:27.4015026Z > Task :daemon-api:lintRelease
+2026-12-13T10:29:54.9032446Z > Task :native:buildNdkBuildRelease[arm64-v8a]
+2026-12-13T10:32:49.3062675Z > Task :native:mergeReleaseJniLibFolders
+2026-12-13T10:32:49.3119870Z > Task :native:generateReleaseResources FROM-CACHE
+2026-12-13T10:32:49.3161095Z > Task :native:packageReleaseResources FROM-CACHE
+2026-12-13T10:32:49.3204832Z > Task :native:processReleaseNavigationResources FROM-CACHE
+2026-12-13T10:32:49.4038085Z > Task :native:parseReleaseLocalResources FROM-CACHE
+2026-12-13T10:32:49.4081071Z > Task :daemon:mergeReleaseResources FROM-CACHE
+2026-12-13T10:32:49.4107720Z > Task :native:generateReleaseRFile FROM-CACHE
+2026-12-13T10:32:49.4152154Z > Task :native:compileReleaseKotlin FROM-CACHE
+2026-12-13T10:32:49.4196316Z > Task :native:javaPreCompileRelease FROM-CACHE
+2026-12-13T10:32:49.5032587Z > Task :native:compileReleaseJavaWithJavac NO-SOURCE
+2026-12-13T10:32:49.5062121Z > Task :native:bundleLibCompileToJarRelease
+2026-12-13T10:32:49.6018149Z > Task :daemon:compileReleaseKotlin FROM-CACHE
+2026-12-13T10:32:49.6062217Z > Task :daemon:compileReleaseJavaWithJavac NO-SOURCE
+2026-12-13T10:32:49.6092093Z > Task :daemon:bundleLibCompileToJarRelease
+2026-12-13T10:32:49.6102081Z > Task :daemon:mergeReleaseGeneratedProguardFiles
+2026-12-13T10:32:49.6152010Z > Task :daemon:exportReleaseConsumerProguardFiles
+2026-12-13T10:32:49.6175422Z > Task :native:mergeReleaseGeneratedProguardFiles
+2026-12-13T10:32:49.6201938Z > Task :native:exportReleaseConsumerProguardFiles
+2026-12-13T10:32:49.6231992Z > Task :native:extractReleaseSupportedLocales FROM-CACHE
+2026-12-13T10:32:49.6271843Z > Task :native:prepareReleaseArtProfile
+2026-12-13T10:32:49.6295933Z > Task :service:mergeReleaseResources FROM-CACHE
+2026-12-13T10:32:49.8053039Z > Task :native:mergeReleaseNativeLibs
+2026-12-13T10:32:49.8083872Z > Task :daemon:bundleLibRuntimeToJarRelease
+2026-12-13T10:32:49.8108020Z > Task :native:writeReleaseAarMetadata
+2026-12-13T10:32:49.8109027Z > Task :daemon:processReleaseJavaRes
+2026-12-13T10:32:49.8109867Z > Task :native:extractDeepLinksRelease FROM-CACHE
+2026-12-13T10:32:49.8110735Z > Task :native:processReleaseManifest FROM-CACHE
+2026-12-13T10:32:49.8111820Z > Task :native:mapReleaseSourceSetPaths
+2026-12-13T10:32:49.8113002Z > Task :native:compileReleaseLibraryResources FROM-CACHE
+2026-12-13T10:32:49.8113894Z > Task :native:bundleLibRuntimeToJarRelease
+2026-12-13T10:32:49.8114776Z > Task :app:processReleaseNavigationResources FROM-CACHE
+2026-12-13T10:32:49.8115623Z > Task :native:processReleaseJavaRes
+2026-12-13T10:32:49.8116416Z > Task :native:generateReleaseAssets UP-TO-DATE
+2026-12-13T10:32:49.9013264Z > Task :app:generateReleaseLocaleConfig FROM-CACHE
+2026-12-13T10:32:49.9032204Z > Task :native:mergeReleaseAssets
+2026-12-13T10:32:49.9062068Z > Task :daemon:createFullJarRelease
+2026-12-13T10:32:49.9091905Z > Task :native:createFullJarRelease
+2026-12-13T10:32:49.9092812Z > Task :native:extractProguardFiles
+2026-12-13T10:32:49.9130427Z > Task :service:compileReleaseKotlin FROM-CACHE
+2026-12-13T10:32:49.9167162Z > Task :service:compileReleaseJavaWithJavac NO-SOURCE
+2026-12-13T10:32:49.9197197Z > Task :service:mergeReleaseGeneratedProguardFiles
+2026-12-13T10:32:49.9227056Z > Task :app:packageReleaseResources FROM-CACHE
+2026-12-13T10:32:49.9228235Z > Task :service:exportReleaseConsumerProguardFiles
+2026-12-13T10:32:49.9252322Z > Task :app:parseReleaseLocalResources FROM-CACHE
+2026-12-13T10:32:50.0017857Z > Task :app:generateReleaseRFile FROM-CACHE
+2026-12-13T10:32:50.0049618Z > Task :service:bundleLibCompileToJarRelease
+2026-12-13T10:32:50.0050499Z > Task :service:bundleLibRuntimeToJarRelease
+2026-12-13T10:32:50.0051280Z > Task :service:processReleaseJavaRes
+2026-12-13T10:32:50.1026404Z > Task :service:createFullJarRelease
+2026-12-13T10:32:50.1059774Z > Task :service:checkReleaseAarMetadata
+2026-12-13T10:32:50.1091155Z > Task :service:extractReleaseAnnotations FROM-CACHE
+2026-12-13T10:32:50.1092155Z > Task :service:mergeReleaseConsumerProguardFiles
+2026-12-13T10:32:50.1132006Z > Task :service:mergeReleaseJavaResource
+2026-12-13T10:32:50.1152109Z > Task :service:syncReleaseLibJars FROM-CACHE
+2026-12-13T10:32:50.2032430Z > Task :service:bundleReleaseLocalLintAar
+2026-12-13T10:32:50.2092411Z > Task :native:copyReleaseJniLibsProjectOnly
+2026-12-13T10:32:50.2134182Z > Task :daemon:checkReleaseAarMetadata
+2026-12-13T10:32:50.2172131Z > Task :native:generateReleaseLintModel
+2026-12-13T10:32:50.2187694Z > Task :daemon:extractReleaseAnnotations FROM-CACHE
+2026-12-13T10:32:50.2213275Z > Task :native:prepareLintJarForPublish
+2026-12-13T10:32:50.2292061Z > Task :daemon:mergeReleaseConsumerProguardFiles
+2026-12-13T10:32:50.2295195Z > Task :native:checkReleaseAarMetadata
+2026-12-13T10:32:50.2336146Z > Task :native:extractDeepLinksForAarRelease FROM-CACHE
+2026-12-13T10:32:50.3022972Z > Task :app:mergeReleaseArtProfile
+2026-12-13T10:32:50.3042055Z > Task :daemon:generateReleaseLintModel
+2026-12-13T10:32:50.3074691Z > Task :service:bundleReleaseAar
+2026-12-13T10:32:50.3101920Z > Task :daemon:mergeReleaseJavaResource
+2026-12-13T10:32:50.3102900Z > Task :native:extractReleaseAnnotations FROM-CACHE
+2026-12-13T10:32:50.3133469Z > Task :daemon:syncReleaseLibJars FROM-CACHE
+2026-12-13T10:32:50.3162071Z > Task :native:mergeReleaseConsumerProguardFiles
+2026-12-13T10:32:50.3173001Z > Task :daemon:bundleReleaseLocalLintAar
+2026-12-13T10:32:50.3192013Z > Task :native:mergeReleaseJavaResource
+2026-12-13T10:32:50.3252102Z > Task :native:syncReleaseLibJars FROM-CACHE
+2026-12-13T10:32:50.3255781Z > Task :native:bundleReleaseLocalLintAar
+2026-12-13T10:32:50.3281940Z > Task :daemon:generateReleaseLintVitalModel
+2026-12-13T10:32:50.3311961Z > Task :native:writeReleaseLintModelMetadata
+2026-12-13T10:32:50.4024496Z > Task :daemon:bundleReleaseAar
+2026-12-13T10:32:50.4082260Z > Task :native:lintVitalAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:50.4112040Z > Task :service:generateReleaseLintModel
+2026-12-13T10:32:50.4172185Z > Task :daemon:lintVitalAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:50.4232060Z > Task :native:generateReleaseLintVitalModel
+2026-12-13T10:32:50.5022905Z > Task :daemon:verifyReleaseResources FROM-CACHE
+2026-12-13T10:32:50.5053666Z > Task :daemon:assembleRelease
+2026-12-13T10:32:50.5068586Z > Task :service:lintVitalAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:50.5093350Z > Task :service:generateReleaseLintVitalModel
+2026-12-13T10:32:50.5103001Z > Task :native:mergeReleaseResources FROM-CACHE
+2026-12-13T10:32:50.5132090Z > Task :native:verifyReleaseResources FROM-CACHE
+2026-12-13T10:32:50.6012871Z > Task :service:verifyReleaseResources FROM-CACHE
+2026-12-13T10:32:50.6032095Z > Task :service:assembleRelease
+2026-12-13T10:32:50.6053945Z > Task :native:preDebugBuild UP-TO-DATE
+2026-12-13T10:32:50.6082037Z > Task :native:extractDebugSupportedLocales FROM-CACHE
+2026-12-13T10:32:50.6083069Z > Task :native:processDebugNavigationResources FROM-CACHE
+2026-12-13T10:32:50.6083972Z > Task :native:generateDebugResources FROM-CACHE
+2026-12-13T10:32:50.6084803Z > Task :native:packageDebugResources FROM-CACHE
+2026-12-13T10:32:50.7032480Z > Task :native:parseDebugLocalResources FROM-CACHE
+2026-12-13T10:32:50.7052156Z > Task :native:generateDebugRFile FROM-CACHE
+2026-12-13T10:32:50.7062104Z > Task :app:compileReleaseKotlin FROM-CACHE
+2026-12-13T10:32:50.8013137Z > Task :app:compileReleaseJavaWithJavac FROM-CACHE
+2026-12-13T10:32:51.0015512Z > Task :native:stripReleaseDebugSymbols
+2026-12-13T10:32:51.0071511Z > Task :app:mergeReleaseNativeLibs
+2026-12-13T10:32:51.0072181Z > Task :app:checkReleaseAarMetadata
+2026-12-13T10:32:51.0102192Z > Task :daemon:generateDebugUnitTestStubRFile FROM-CACHE
+2026-12-13T10:32:51.0132152Z > Task :daemon:generateReleaseLintReportModel
+2026-12-13T10:32:51.0162315Z > Task :native:compileDebugKotlin FROM-CACHE
+2026-12-13T10:32:51.0192376Z > Task :service:generateDebugUnitTestStubRFile FROM-CACHE
+2026-12-13T10:32:51.0193551Z > Task :app:compileReleaseNavigationResources FROM-CACHE
+2026-12-13T10:32:51.0225011Z > Task :service:generateReleaseLintReportModel
+2026-12-13T10:32:51.0250620Z > Task :native:javaPreCompileDebug FROM-CACHE
+2026-12-13T10:32:51.0281700Z > Task :native:compileDebugJavaWithJavac NO-SOURCE
+2026-12-13T10:32:51.1014257Z > Task :native:bundleLibCompileToJarDebug
+2026-12-13T10:32:51.1042453Z > Task :native:copyReleaseJniLibsProjectAndLocalJars
+2026-12-13T10:32:51.1102086Z > Task :daemon:compileDebugKotlin FROM-CACHE
+2026-12-13T10:32:51.1103232Z > Task :daemon:compileDebugJavaWithJavac NO-SOURCE
+2026-12-13T10:32:51.1162032Z > Task :daemon:bundleLibCompileToJarDebug
+2026-12-13T10:32:51.2019864Z > Task :app:stripReleaseDebugSymbols
+2026-12-13T10:32:51.2053096Z > Task :daemon:bundleLibRuntimeToJarDebug
+2026-12-13T10:32:51.2070889Z > Task :daemon:processDebugJavaRes
+2026-12-13T10:32:51.2112718Z > Task :daemon:compileDebugUnitTestKotlin NO-SOURCE
+2026-12-13T10:32:51.3032837Z > Task :daemon:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-13T10:32:51.3055285Z > Task :service:compileDebugKotlin FROM-CACHE
+2026-12-13T10:32:51.3081954Z > Task :daemon:processDebugUnitTestJavaRes NO-SOURCE
+2026-12-13T10:32:51.3122561Z > Task :service:compileDebugJavaWithJavac NO-SOURCE
+2026-12-13T10:32:51.3151943Z > Task :service:bundleLibCompileToJarDebug
+2026-12-13T10:32:51.3173631Z > Task :service:bundleLibRuntimeToJarDebug
+2026-12-13T10:32:51.3174518Z > Task :service:processDebugJavaRes
+2026-12-13T10:32:51.4012651Z > Task :app:mergeReleaseResources FROM-CACHE
+2026-12-13T10:32:51.4017885Z > Task :service:compileDebugUnitTestKotlin FROM-CACHE
+2026-12-13T10:32:51.4019000Z > Task :service:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-13T10:32:51.4019920Z > Task :service:processDebugUnitTestJavaRes
+2026-12-13T10:32:51.5017080Z > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+2026-12-13T10:32:51.6022370Z > Task :app:processReleaseMainManifest FROM-CACHE
+2026-12-13T10:32:51.7022240Z > Task :app:processReleaseManifest FROM-CACHE
+2026-12-13T10:32:51.7065702Z > Task :app:processReleaseManifestForPackage FROM-CACHE
+2026-12-13T10:32:51.7106286Z > Task :app:processReleaseResources FROM-CACHE
+2026-12-13T10:32:51.8024182Z > Task :app:expandReleaseArtProfileWildcards FROM-CACHE
+2026-12-13T10:32:51.8052020Z > Task :app:mergeReleaseGeneratedProguardFiles
+2026-12-13T10:32:51.8061882Z > Task :app:processReleaseJavaRes
+2026-12-13T10:32:51.9013015Z > Task :native:bundleReleaseAar
+2026-12-13T10:32:51.9052383Z > Task :native:assembleRelease
+2026-12-13T10:32:51.9100409Z > Task :app:produceReleaseComposeMapping FROM-CACHE
+2026-12-13T10:32:51.9117497Z > Task :app:reportReleaseComposeMappingErrors
+2026-12-13T10:32:51.9151898Z > Task :native:writeDebugAarMetadata
+2026-12-13T10:32:51.9154448Z > Task :native:extractDeepLinksDebug FROM-CACHE
+2026-12-13T10:32:51.9182078Z > Task :native:processDebugManifest FROM-CACHE
+2026-12-13T10:32:51.9212001Z > Task :native:mapDebugSourceSetPaths
+2026-12-13T10:32:51.9242027Z > Task :native:compileDebugLibraryResources FROM-CACHE
+2026-12-13T10:32:52.0020896Z > Task :native:bundleLibRuntimeToJarDebug
+2026-12-13T10:32:52.0030406Z > Task :native:processDebugJavaRes
+2026-12-13T10:32:52.0061495Z > Task :daemon:testDebugUnitTest NO-SOURCE
+2026-12-13T10:32:52.0067521Z > Task :native:preDebugUnitTestBuild UP-TO-DATE
+2026-12-13T10:32:52.0074223Z > Task :native:generateDebugUnitTestStubRFile FROM-CACHE
+2026-12-13T10:32:52.0078349Z > Task :native:compileDebugUnitTestKotlin NO-SOURCE
+2026-12-13T10:32:52.0079414Z > Task :native:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-13T10:32:52.0080297Z > Task :native:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-13T10:32:52.0081272Z > Task :native:processDebugUnitTestJavaRes NO-SOURCE
+2026-12-13T10:32:52.0082165Z > Task :native:testDebugUnitTest NO-SOURCE
+2026-12-13T10:32:52.1021035Z > Task :app:mergeReleaseAssets
+2026-12-13T10:32:52.1032308Z > Task :service:testDebugUnitTest FROM-CACHE
+2026-12-13T10:32:52.1033795Z > Task :app:compressReleaseAssets FROM-CACHE
+2026-12-13T10:32:52.1034668Z > Task :native:lintAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:52.2032579Z > Task :daemon:lintAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:52.2034799Z > Task :service:lintAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:52.3018079Z > Task :daemon:lintReportRelease
+2026-12-13T10:32:52.3019033Z > Task :daemon:lintRelease
+2026-12-13T10:32:52.4031766Z > Task :native:generateReleaseLintReportModel
+2026-12-13T10:32:52.4092263Z > Task :app:generateReleaseLintVitalReportModel
+2026-12-13T10:32:52.5061968Z 
+2026-12-13T10:32:52.5092280Z > Task :native:lintReportRelease
+2026-12-13T10:32:52.5122717Z Wrote HTML report to file:///home/runner/work/i2pd-hardened-android/i2pd-hardened-android/native/build/reports/lint-results-release.html
+2026-12-13T10:32:52.5182519Z Wrote SARIF report to file:///home/runner/work/i2pd-hardened-android/i2pd-hardened-android/native/build/reports/lint-results-release.sarif
+2026-12-13T10:32:52.5202109Z 
+2026-12-13T10:32:52.5202568Z > Task :native:lintRelease
+2026-12-13T10:32:52.6052559Z > Task :app:lintVitalAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:52.6063097Z > Task :app:lintVitalReportRelease SKIPPED
+2026-12-13T10:32:52.6105612Z > Task :app:lintVitalRelease SKIPPED
+2026-12-13T10:32:52.6132341Z > Task :app:generateDebugLocaleConfig FROM-CACHE
+2026-12-13T10:32:52.7042737Z > Task :app:packageDebugResources FROM-CACHE
+2026-12-13T10:32:52.7043465Z > Task :app:mergeReleaseNativeDebugMetadata
+2026-12-13T10:32:52.7043990Z > Task :app:processDebugNavigationResources FROM-CACHE
+2026-12-13T10:32:52.7044508Z > Task :app:parseDebugLocalResources FROM-CACHE
+2026-12-13T10:32:52.7044969Z > Task :app:generateDebugRFile FROM-CACHE
+2026-12-13T10:32:52.8013936Z > Task :service:lintReportRelease
+2026-12-13T10:32:52.8019072Z > Task :service:lintRelease
+2026-12-13T10:32:52.8019957Z > Task :app:mergeReleaseJavaResource
+2026-12-13T10:32:52.9012660Z > Task :app:compileDebugKotlin FROM-CACHE
+2026-12-13T10:32:53.4022413Z > Task :app:minifyReleaseWithR8 FROM-CACHE
+2026-12-13T10:32:53.6022621Z > Task :app:mergeReleaseComposeMapping FROM-CACHE
+2026-12-13T10:32:53.6023402Z > Task :app:compileReleaseArtProfile FROM-CACHE
+2026-12-13T10:32:53.6024186Z > Task :app:convertShrunkResourcesToBinaryRelease FROM-CACHE
+2026-12-13T10:32:53.7042420Z > Task :app:optimizeReleaseResources FROM-CACHE
+2026-12-13T10:32:53.9016946Z > Task :app:compileDebugJavaWithJavac FROM-CACHE
+2026-12-13T10:32:53.9042396Z > Task :app:compileDebugNavigationResources FROM-CACHE
+2026-12-13T10:32:53.9062021Z > Task :app:checkDebugAarMetadata
+2026-12-13T10:32:54.0022913Z > Task :app:mergeDebugResources FROM-CACHE
+2026-12-13T10:32:54.0099002Z > Task :app:processDebugMainManifest FROM-CACHE
+2026-12-13T10:32:54.0122125Z > Task :app:processDebugManifest FROM-CACHE
+2026-12-13T10:32:54.0152121Z > Task :app:processDebugManifestForPackage FROM-CACHE
+2026-12-13T10:32:54.1035189Z > Task :app:processDebugResources FROM-CACHE
+2026-12-13T10:32:54.1062079Z > Task :app:processDebugJavaRes
+2026-12-13T10:32:54.2052260Z > Task :app:bundleDebugClassesToCompileJar
+2026-12-13T10:32:54.2081923Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-12-13T10:32:54.2141931Z > Task :app:generateReleaseLintReportModel
+2026-12-13T10:32:54.3032633Z > Task :app:compileDebugUnitTestKotlin FROM-CACHE
+2026-12-13T10:32:54.3062420Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-13T10:32:54.3063534Z > Task :app:processDebugUnitTestJavaRes
+2026-12-13T10:32:54.4013318Z > Task :app:testDebugUnitTest FROM-CACHE
+2026-12-13T10:32:54.4014235Z > Task :app:lintAnalyzeRelease FROM-CACHE
+2026-12-13T10:32:55.0041960Z 
+2026-12-13T10:32:55.0072305Z > Task :app:lintReportRelease
+2026-12-13T10:32:55.0082786Z Wrote HTML report to file:///home/runner/work/i2pd-hardened-android/i2pd-hardened-android/app/build/reports/lint-results-release.html
+2026-12-13T10:32:55.0084926Z Wrote SARIF report to file:///home/runner/work/i2pd-hardened-android/i2pd-hardened-android/app/build/reports/lint-results-release.sarif
+2026-12-13T10:32:55.0086149Z 
+2026-12-13T10:32:55.0086483Z > Task :app:lintRelease
+2026-12-13T10:32:55.4032970Z > Task :app:packageRelease
+2026-12-13T10:32:55.4050535Z > Task :app:createReleaseApkListingFileRedirect
+2026-12-13T10:32:55.4051649Z > Task :app:assembleRelease
+2026-12-13T10:32:55.4073868Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797157749766.json
+2026-12-13T10:32:55.4987564Z 
+2026-12-13T10:32:55.5002715Z BUILD SUCCESSFUL in 3m 50s
+2026-12-13T10:32:55.5004817Z 344 actionable tasks: 163 executed, 181 from cache
+2026-12-13T10:32:55.5008989Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
+2026-12-13T10:32:55.6693678Z ##[group]Run BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+2026-12-13T10:32:55.6694745Z [36;1mBT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)[0m
+2026-12-13T10:32:55.6695568Z [36;1mls -l app/build/outputs/apk/release/[0m
+2026-12-13T10:32:55.6696368Z [36;1mset -- app/build/outputs/apk/release/*.apk[0m
+2026-12-13T10:32:55.6697249Z [36;1mtest $# -eq 1 || { echo "::error::expected one APK, got $#"; exit 1; }[0m
+2026-12-13T10:32:55.6697964Z [36;1mapk=$1[0m
+2026-12-13T10:32:55.6698365Z [36;1m"$BT/aapt2" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"[0m
+2026-12-13T10:32:55.6699075Z [36;1mgrep -E "^(package|application-label|native-code|sdkVersion|targetSdkVersion):" "$RUNNER_TEMP/badging.txt"[0m
+2026-12-13T10:32:55.6699876Z [36;1mgrep -q "^package: name='io.github.kidulinim.i2pd.hardened' " "$RUNNER_TEMP/badging.txt"[0m
+2026-12-13T10:32:55.6700560Z [36;1mgrep -q "^application-label:'i2pd Hardened'$" "$RUNNER_TEMP/badging.txt"[0m
+2026-12-13T10:32:55.6701168Z [36;1mgrep -q "^native-code: 'arm64-v8a'$" "$RUNNER_TEMP/badging.txt"[0m
+2026-12-13T10:32:55.6701955Z [36;1m# the core is i2pd-hardened: a log message only it has[0m
+2026-12-13T10:32:55.6702478Z [36;1munzip -p "$apk" lib/arm64-v8a/libi2pd.so > "$RUNNER_TEMP/libi2pd.so"[0m
+2026-12-13T10:32:55.6703277Z [36;1mgrep -aq 'I2CP: Queued LeaseSet update' "$RUNNER_TEMP/libi2pd.so" \[0m
+2026-12-13T10:32:55.6704045Z [36;1m  || { echo "::error::libi2pd.so is not built from i2pd-hardened"; exit 1; }[0m
+2026-12-13T10:32:55.6704690Z [36;1mmkdir -p out[0m
+2026-12-13T10:32:55.6705227Z [36;1mif [ -f keystore.properties ]; then[0m
+2026-12-13T10:32:55.6705846Z [36;1m  "$BT/apksigner" verify --verbose --print-certs "$apk" \[0m
+2026-12-13T10:32:55.6706711Z [36;1m    | grep -E '^(Verifies|Verified using v[0-9]|Signer #1 certificate (DN|SHA-256))' | tee out/signing-certificate.txt[0m
+2026-12-13T10:32:55.6721748Z [36;1melse[0m
+2026-12-13T10:32:55.6722173Z [36;1m  echo "unsigned" > out/signing-certificate.txt[0m
+2026-12-13T10:32:55.6722615Z [36;1mfi[0m
+2026-12-13T10:32:55.6722844Z [36;1mcp "$apk" out/[0m
+2026-12-13T10:32:55.6761667Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:32:55.6761946Z env:
+2026-12-13T10:32:55.6762292Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:32:55.6762814Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:32:55.6763218Z   MAVEN_ARGS: -ntp
+2026-12-13T10:32:55.6763550Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:32:55.6764109Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-13T10:32:55.6764452Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-13T10:32:55.6764771Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-13T10:32:55.6765092Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-13T10:32:55.6765555Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-13T10:32:55.6766079Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-13T10:32:55.6766436Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-13T10:32:55.6766747Z ##[endgroup]
+2026-12-13T10:32:55.6868556Z total 7096
+2026-12-13T10:32:55.6869199Z drwxr-xr-x 4 runner runner    4096 Dec 13 10:32 baselineProfiles
+2026-12-13T10:32:55.6870274Z -rw-r--r-- 1 runner runner 7255745 Dec 13 10:32 i2pd-3.0.0-hardened1-arm64-v8a-release.apk
+2026-12-13T10:32:55.6871564Z -rw-r--r-- 1 runner runner     914 Dec 13 10:32 output-metadata.json
+2026-12-13T10:32:56.1786341Z package: name='io.github.kidulinim.i2pd.hardened' versionCode='3000013' versionName='3.0.0-hardened1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+2026-12-13T10:32:56.1787426Z targetSdkVersion:'36'
+2026-12-13T10:32:56.1787762Z application-label:'i2pd Hardened'
+2026-12-13T10:32:56.1788398Z native-code: 'arm64-v8a'
+2026-12-13T10:32:56.9899695Z Verifies
+2026-12-13T10:32:56.9900533Z Verified using v1 scheme (JAR signing): true
+2026-12-13T10:32:56.9901912Z Verified using v2 scheme (APK Signature Scheme v2): true
+2026-12-13T10:32:56.9902629Z Verified using v3 scheme (APK Signature Scheme v3): false
+2026-12-13T10:32:56.9903109Z Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+2026-12-13T10:32:56.9903606Z Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+2026-12-13T10:32:56.9904229Z Verified using v4 scheme (APK Signature Scheme v4): false
+2026-12-13T10:32:56.9996083Z ##[group]Run actions/upload-artifact@v4
+2026-12-13T10:32:56.9996490Z with:
+2026-12-13T10:32:56.9996750Z   name: i2pd-hardened-android
+2026-12-13T10:32:56.9997054Z   path: out/*
+2026-12-13T10:32:56.9997300Z   if-no-files-found: warn
+2026-12-13T10:32:56.9997586Z   compression-level: 6
+2026-12-13T10:32:56.9997859Z   overwrite: false
+2026-12-13T10:32:56.9998125Z   include-hidden-files: false
+2026-12-13T10:32:56.9998417Z env:
+2026-12-13T10:32:56.9998763Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:32:56.9999322Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-13T10:32:56.9999763Z   MAVEN_ARGS: -ntp
+2026-12-13T10:32:57.0000117Z   ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/29.0.14206865
+2026-12-13T10:32:57.0000545Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-13T10:32:57.0000909Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-13T10:32:57.0001478Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-13T10:32:57.0001864Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-13T10:32:57.0002372Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-13T10:32:57.0002915Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-13T10:32:57.0003288Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-13T10:32:57.0003613Z ##[endgroup]
+2026-12-13T10:32:57.1604394Z (node:3727) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T10:32:57.1605144Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T10:32:57.1674624Z With the provided path, there will be 2 files uploaded
+2026-12-13T10:32:57.1683016Z Artifact name is valid!
+2026-12-13T10:32:57.1684126Z Root directory input is valid!
+2026-12-13T10:32:57.3507132Z Beginning upload of artifact content to blob storage
+2026-12-13T10:32:57.5834414Z (node:3727) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T10:32:57.8331094Z Uploaded bytes 6903545
+2026-12-13T10:32:57.8544037Z Finished uploading artifact content to blob storage!
+2026-12-13T10:32:57.8545159Z SHA256 digest of uploaded artifact zip is 91af5194809dde5f397a12ea73c68a5a8c094ecab790d8f362447d28e4190541
+2026-12-13T10:32:57.8547294Z Finalizing artifact upload
+2026-12-13T10:32:58.1619833Z Artifact i2pd-hardened-android.zip successfully finalized. Artifact ID 16670285392
+2026-12-13T10:32:58.1621673Z Artifact i2pd-hardened-android has been successfully uploaded! Final size is 6903545 bytes. Artifact ID is 16670285392
+2026-12-13T10:32:58.1627838Z Artifact download URL: https://github.com/kidulinim/i2pd-hardened-android/actions/runs/49098403948/artifacts/16670285392
+2026-12-13T10:32:58.1886840Z Post job cleanup.
+2026-12-13T10:32:58.4257903Z In post-action step
+2026-12-13T10:32:58.4270099Z Cache is read-only: will not save state for use in subsequent builds.
+2026-12-13T10:32:58.4277054Z Generating Job Summary
+2026-12-13T10:32:58.4295901Z Completed post-action step
+2026-12-13T10:32:58.5139105Z Post job cleanup.
+2026-12-13T10:32:58.6243106Z Cache hit occurred on the primary key native-deps-arm64-29.0.14206865-702d4f824d04762f5640ddd07e141637ae714bc9c02b43d225d27f97723ad75e, not saving cache.
+2026-12-13T10:32:58.6245179Z (node:3763) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T10:32:58.6246378Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T10:32:58.6438692Z Post job cleanup.
+2026-12-13T10:32:58.7828047Z Post job cleanup.
+2026-12-13T10:32:58.8773223Z [command]/usr/bin/git version
+2026-12-13T10:32:58.8842062Z git version 2.56.1
+2026-12-13T10:32:58.8877448Z Temporarily overriding HOME='/home/runner/work/_temp/044751e7-6e1c-4b54-ab2e-05d09f442b2c' before making global git config changes
+2026-12-13T10:32:58.8879319Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T10:32:58.8884445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/i2pd-hardened-android/i2pd-hardened-android
+2026-12-13T10:32:58.8973760Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T10:32:58.9035568Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T10:32:58.9327187Z Entering 'binary/jni/i2pd'
+2026-12-13T10:32:58.9389791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T10:32:58.9423794Z http.https://github.com/.extraheader
+2026-12-13T10:32:58.9437738Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T10:32:58.9475438Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T10:32:58.9715209Z Entering 'binary/jni/i2pd'
+2026-12-13T10:32:58.9742259Z http.https://github.com/.extraheader
+2026-12-13T10:32:58.9796863Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T10:32:58.9846069Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T10:32:59.0066347Z Entering 'binary/jni/i2pd'
+2026-12-13T10:32:59.0085219Z file:/home/runner/work/i2pd-hardened-android/i2pd-hardened-android/.git/modules/i2pd/config	remote.origin.url
+2026-12-13T10:32:59.0119891Z [command]/usr/bin/git config --file /home/runner/work/i2pd-hardened-android/i2pd-hardened-android/.git/modules/i2pd/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T10:32:59.0308521Z Cleaning up orphan processes
+2026-12-13T10:32:59.0705107Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

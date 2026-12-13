@@ -1,0 +1,76 @@
+﻿2026-12-13T10:33:04.0028902Z Current runner version: '2.338.2'
+2026-12-13T10:33:04.0052558Z ##[group]Runner Image Provisioner
+2026-12-13T10:33:04.0053735Z Hosted Compute Agent
+2026-12-13T10:33:04.0054311Z Version: 20261111.635
+2026-12-13T10:33:04.0054885Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T10:33:04.0055592Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T10:33:04.0056205Z Worker ID: {c7a7db2a-3f26-49e7-8df4-87fa128fb563}
+2026-12-13T10:33:04.0056845Z Region: westus3
+2026-12-13T10:33:04.0057400Z Cloud: Azure
+2026-12-13T10:33:04.0057895Z ##[endgroup]
+2026-12-13T10:33:04.0059343Z ##[group]Operating System
+2026-12-13T10:33:04.0059914Z Ubuntu
+2026-12-13T10:33:04.0060366Z 24.04.5
+2026-12-13T10:33:04.0060968Z LTS
+2026-12-13T10:33:04.0061428Z ##[endgroup]
+2026-12-13T10:33:04.0061971Z ##[group]Runner Image
+2026-12-13T10:33:04.0062503Z Image: ubuntu-24.04
+2026-12-13T10:33:04.0063147Z Version: 20261129.29.1
+2026-12-13T10:33:04.0064336Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T10:33:04.0065718Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T10:33:04.0066577Z ##[endgroup]
+2026-12-13T10:33:04.0067585Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T10:33:04.0069482Z Contents: write
+2026-12-13T10:33:04.0069991Z Metadata: read
+2026-12-13T10:33:04.0070545Z ##[endgroup]
+2026-12-13T10:33:04.0072459Z Secret source: Actions
+2026-12-13T10:33:04.0074016Z Cache mode: write
+2026-12-13T10:33:04.0074661Z Prepare workflow directory
+2026-12-13T10:33:04.0395726Z Prepare all required actions
+2026-12-13T10:33:04.0463304Z Getting action download info
+2026-12-13T10:33:04.4588454Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-13T10:33:05.2063788Z Complete job name: GitHub release
+2026-12-13T10:33:05.2904181Z ##[group]Run actions/download-artifact@v4
+2026-12-13T10:33:05.2905881Z with:
+2026-12-13T10:33:05.2906979Z   name: i2pd-hardened-android
+2026-12-13T10:33:05.2908145Z   path: dist
+2026-12-13T10:33:05.2909140Z   merge-multiple: false
+2026-12-13T10:33:05.2910371Z   repository: kidulinim/i2pd-hardened-android
+2026-12-13T10:33:05.2911745Z   run-id: 49098403948
+2026-12-13T10:33:05.2913174Z ##[endgroup]
+2026-12-13T10:33:05.6090370Z Downloading single artifact
+2026-12-13T10:33:05.6265422Z (node:2144) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T10:33:05.6269766Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T10:33:05.8692306Z Preparing to download the following artifacts:
+2026-12-13T10:33:05.8695975Z - i2pd-hardened-android (ID: 16670285392, Size: 6903545, Expected Digest: sha256:91af5194809dde5f397a12ea73c68a5a8c094ecab790d8f362447d28e4190541)
+2026-12-13T10:33:06.1218511Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/35632a33-e4ce-8b81-a799-4fb6e4061a17/workflow-job-run-8cc2c60b-cb17-5ec4-b1c2-8dccbc517fe7/artifacts/d6fbab7240d0eb4b3d258528b2964420dce3df1855248a72397325cb72c8a60c.zip
+2026-12-13T10:33:06.1233631Z Starting download of artifact to: /home/runner/work/i2pd-hardened-android/i2pd-hardened-android/dist
+2026-12-13T10:33:06.3750472Z (node:2144) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-13T10:33:07.0731305Z SHA256 digest of downloaded artifact is 91af5194809dde5f397a12ea73c68a5a8c094ecab790d8f362447d28e4190541
+2026-12-13T10:33:07.0733274Z Artifact download completed successfully.
+2026-12-13T10:33:07.0734081Z Total of 1 artifact(s) downloaded
+2026-12-13T10:33:07.0737205Z Download artifact has finished successfully
+2026-12-13T10:33:07.0946750Z ##[group]Run cd dist
+2026-12-13T10:33:07.0947241Z [36;1mcd dist[0m
+2026-12-13T10:33:07.0947771Z [36;1msha256sum *.apk > SHA256SUMS[0m
+2026-12-13T10:33:07.0948210Z [36;1m{[0m
+2026-12-13T10:33:07.0948670Z [36;1m  echo "i2pd-hardened for Android, arm64 (64-bit ARM phones)."[0m
+2026-12-13T10:33:07.0949666Z [36;1m  echo "Application id io.github.kidulinim.i2pd.hardened: installs next to the PurpleI2P app, not as its update."[0m
+2026-12-13T10:33:07.0950749Z [36;1m  echo "Core: https://github.com/kidulinim/i2pd-hardened. Not affiliated with or endorsed by the PurpleI2P project."[0m
+2026-12-13T10:33:07.0951420Z [36;1m  echo[0m
+2026-12-13T10:33:07.0951953Z [36;1m  echo "Signing certificate (compare before the first install, it never changes):"[0m
+2026-12-13T10:33:07.0952548Z [36;1m  echo '```'[0m
+2026-12-13T10:33:07.0952942Z [36;1m  grep -E 'SHA-256' signing-certificate.txt[0m
+2026-12-13T10:33:07.0953757Z [36;1m  echo '```'[0m
+2026-12-13T10:33:07.0954206Z [36;1m  echo[0m
+2026-12-13T10:33:07.0954668Z [36;1m  echo "Moving from the PurpleI2P app: see HARDENED.md in the repository."[0m
+2026-12-13T10:33:07.0955341Z [36;1m} > notes.md[0m
+2026-12-13T10:33:07.0955853Z [36;1mgh release create "$GITHUB_REF_NAME" *.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" \[0m
+2026-12-13T10:33:07.0956576Z [36;1m  --title "i2pd-hardened Android $GITHUB_REF_NAME" --notes-file notes.md[0m
+2026-12-13T10:33:07.0989890Z shell: /usr/bin/bash -e {0}
+2026-12-13T10:33:07.0990317Z env:
+2026-12-13T10:33:07.0993653Z   GH_TOKEN: ***
+2026-12-13T10:33:07.0994060Z ##[endgroup]
+2026-12-13T10:33:07.1174107Z ##[error]Process completed with exit code 1.
+2026-12-13T10:33:07.1381157Z Cleaning up orphan processes
+2026-12-13T10:33:07.1688885Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
