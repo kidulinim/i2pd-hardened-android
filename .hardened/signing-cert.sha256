@@ -1,0 +1,6 @@
+65201073a14787c5738f83385ee2041aeccbcaf5409220dc53dc7f8cdc617fab
+# SHA-256 of the certificate every release is signed with (lower case, no colons).
+# CI fails when a signed APK has any other certificate: Android installs an update
+# only with the same key, so the key never changes (MAINTAINING.md).
+# From the keystore: keytool -list -v -keystore i2pd-hardened.jks | grep SHA256:
+#   (prints it upper case with colons)

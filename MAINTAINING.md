@@ -34,7 +34,9 @@ the general rules: the model, pushing, criteria and `ci-evidence`. They apply he
   `ANDROID_KEYSTORE_PASSWORD` (the alias, `i2pd-hardened`, is the default of the repository
   variable `ANDROID_KEY_ALIAS`), and the owner keeps an encrypted copy.
   Android installs an update only if it is signed with the same key, and every release states the
-  certificate's SHA-256. If the secrets break, restore them from the owner's copy. Never make a
+  certificate's SHA-256. CI compares every signed APK's certificate with
+  `.hardened/signing-cert.sha256` and fails on any other. If the secrets break, restore them from
+  the owner's copy. Never make a
   new key.
 - **No secret holds a value that appears in logs** (the alias, the repository name, a version):
   GitHub replaces every secret's value with `***` in all logs and step names, and the CI
@@ -123,4 +125,9 @@ git show FETCH_HEAD:runs/<sha>/<run id>-<attempt>/result.txt
 git show 'FETCH_HEAD:runs/<sha>/<run id>-<attempt>/Build_the_arm64_APK.log'
 ```
 
-On release tags, the markers also require the APK to be signed (`Verifies`, the certificate line).
+On release tags, the markers also require the APK to be signed with the pinned certificate
+(`Verifies`, `OK: APK signed with the pinned certificate`).
+
+A tag whose release failed stays (rule 7 of the core's MAINTAINING.md): the fix goes out as the next
+`-hardened<n>`. So 3.0.0-hardened1 has no release; its run (49098403948) failed because
+apksigner from build-tools 37 names the signer differently, which the check now handles.

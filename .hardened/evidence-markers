@@ -7,5 +7,5 @@ Build the arm64 APK|always|package: name='io.github.kidulinim.i2pd.hardened'
 Build the arm64 APK|always|application-label:'i2pd Hardened'
 Build the arm64 APK|always|native-code: 'arm64-v8a'
 Build the arm64 APK|tag|Verifies
-Build the arm64 APK|tag|Signer #1 certificate SHA-256 digest:
+Build the arm64 APK|tag|OK: APK signed with the pinned certificate
 GitHub release|tag|github.com/kidulinim/i2pd-hardened-android/releases/tag/

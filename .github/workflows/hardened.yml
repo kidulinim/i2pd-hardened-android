@@ -126,8 +126,20 @@ jobs:
             || { echo "::error::libi2pd.so is not built from i2pd-hardened"; exit 1; }
           mkdir -p out
           if [ -f keystore.properties ]; then
-            "$BT/apksigner" verify --verbose --print-certs "$apk" \
-              | grep -E '^(Verifies|Verified using v[0-9]|Signer #1 certificate (DN|SHA-256))' | tee out/signing-certificate.txt
+            "$BT/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/apksigner.txt"
+            grep -v '^WARNING' "$RUNNER_TEMP/apksigner.txt"
+            grep -qx 'Verifies' "$RUNNER_TEMP/apksigner.txt"
+            # the certificate's SHA-256 whatever apksigner calls the signer: "Signer #1
+            # certificate ..." up to build-tools 36, "V2 Signer: certificate ..." from 37
+            certs=$(grep -oE 'certificate SHA-256 digest: [0-9a-f]{64}' "$RUNNER_TEMP/apksigner.txt" | awk '{print $4}' | sort -u)
+            test "$(printf '%s\n' "$certs" | grep -c .)" -eq 1 \
+              || { echo "::error::expected one signing certificate, got: $certs"; exit 1; }
+            pinned=$(grep -oE '^[0-9a-f]{64}' .hardened/signing-cert.sha256 | head -1)
+            test "$certs" = "$pinned" \
+              || { echo "::error::signed with $certs, the pinned certificate (.hardened/signing-cert.sha256) is $pinned"; exit 1; }
+            echo "OK: APK signed with the pinned certificate"
+            { grep -E '^Verified using' "$RUNNER_TEMP/apksigner.txt"; echo "signing certificate SHA-256: $certs"; } \
+              | tee out/signing-certificate.txt
           else
             echo "unsigned" > out/signing-certificate.txt
           fi
@@ -157,6 +169,8 @@ jobs:
         run: |
           cd dist
           sha256sum *.apk > SHA256SUMS
+          cert=$(sed -n 's/^signing certificate SHA-256: //p' signing-certificate.txt)
+          [ -n "$cert" ] || { echo "::error::no signing certificate in the build's output"; exit 1; }
           {
             echo "i2pd-hardened for Android, arm64 (64-bit ARM phones)."
             echo "Application id io.github.kidulinim.i2pd.hardened: installs next to the PurpleI2P app, not as its update."
@@ -164,7 +178,7 @@ jobs:
             echo
             echo "Signing certificate (compare before the first install, it never changes):"
             echo '```'
-            grep -E 'SHA-256' signing-certificate.txt
+            echo "$cert"
             echo '```'
             echo
             echo "Moving from the PurpleI2P app: see HARDENED.md in the repository."

@@ -12,7 +12,7 @@ project.
 | Application id | `io.github.kidulinim.i2pd.hardened` (installs next to the PurpleI2P app) |
 | Name on the phone | i2pd Hardened |
 | ABI | arm64-v8a only (64-bit ARM phones) |
-| Signed | with the repository owner's key; the certificate's SHA-256 is in every release |
+| Signed | with the repository owner's key, certificate SHA-256 `65201073a14787c5738f83385ee2041aeccbcaf5409220dc53dc7f8cdc617fab` (also in `.hardened/signing-cert.sha256` and in every release) |
 
 The fixes are listed in the core's
 [HARDENED.md](https://github.com/kidulinim/i2pd-hardened/blob/hardened/HARDENED.md).
