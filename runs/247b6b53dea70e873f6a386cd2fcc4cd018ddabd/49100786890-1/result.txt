@@ -1,0 +1,33 @@
+workflow: i2pd-hardened Android
+run: https://github.com/kidulinim/i2pd-hardened-android/actions/runs/49100786890 (attempt 1)
+event: push branch hardened
+commit: 247b6b53dea70e873f6a386cd2fcc4cd018ddabd
+recorded_utc: 2026-12-13T11:00:47Z
+jobs:
+  Build the arm64 APK: success
+    1. Set up job: success
+    2. Run actions/checkout@v5: success
+    3. The i2pd submodule is i2pd-hardened: success
+    4. The tag matches versionName: skipped
+    5. Run actions/setup-java@v5: success
+    6. Install NDK and SDK platform: success
+    7. Cache native dependencies: success
+    8. Build native dependencies: success
+    9. Signing key: success
+    10. Run gradle/actions/setup-gradle@v4: success
+    11. Build, unit tests, lint: success
+    12. Check the APK: success
+    13. Run actions/upload-artifact@v4: success
+    23. Post Run gradle/actions/setup-gradle@v4: success
+    24. Post Cache native dependencies: success
+    25. Post Run actions/setup-java@v5: success
+    26. Post Run actions/checkout@v5: success
+    27. Complete job: success
+  GitHub release: skipped
+markers:
+  ok      Build the arm64 APK: i2pd-hardened core:
+  ok      Build the arm64 APK: BUILD SUCCESSFUL
+  ok      Build the arm64 APK: package: name='io.github.kidulinim.i2pd.hardened'
+  ok      Build the arm64 APK: application-label:'i2pd Hardened'
+  ok      Build the arm64 APK: native-code: 'arm64-v8a'
+overall: success
