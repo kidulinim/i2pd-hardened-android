@@ -5,6 +5,7 @@ logs and result: `runs/<commit>/<run id>-<attempt>/`. Newest first, last 100 run
 
 | recorded (UTC) | commit | ref | event | overall | run | evidence |
 |---|---|---|---|---|---|---|
+| 2026-12-23T18:38:39Z | 585f43b4 | 3.0.0-hardened3 | push | success | [51407832076-1](https://github.com/kidulinim/i2pd-hardened-android/actions/runs/51407832076) | [runs/585f43b4c17acf8921e92fb7cb59e9d4fb65b555/51407832076-1](runs/585f43b4c17acf8921e92fb7cb59e9d4fb65b555/51407832076-1/result.txt) |
 | 2026-12-23T18:37:44Z | 585f43b4 | hardened | push | success | [51407822619-1](https://github.com/kidulinim/i2pd-hardened-android/actions/runs/51407822619) | [runs/585f43b4c17acf8921e92fb7cb59e9d4fb65b555/51407822619-1](runs/585f43b4c17acf8921e92fb7cb59e9d4fb65b555/51407822619-1/result.txt) |
 | 2026-12-23T18:31:27Z | 585f43b4 | update/core-3.0.0.1-hardened2 | push | success | [51406059595-1](https://github.com/kidulinim/i2pd-hardened-android/actions/runs/51406059595) | [runs/585f43b4c17acf8921e92fb7cb59e9d4fb65b555/51406059595-1](runs/585f43b4c17acf8921e92fb7cb59e9d4fb65b555/51406059595-1/result.txt) |
 | 2026-12-13T11:09:10Z | 247b6b53 | 3.0.0-hardened2 | push | success | [49101680667-1](https://github.com/kidulinim/i2pd-hardened-android/actions/runs/49101680667) | [runs/247b6b53dea70e873f6a386cd2fcc4cd018ddabd/49101680667-1](runs/247b6b53dea70e873f6a386cd2fcc4cd018ddabd/49101680667-1/result.txt) |
