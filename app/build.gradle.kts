@@ -26,8 +26,8 @@ android {
         targetSdk = libs.versions.targetSdk.get().toInt()
         // i2pd-hardened: upstream's code + 10 per hardened release (3.0.0-hardened2 = 3000020),
         // so every release installs over the previous one; the arm64 APK adds 3, see abiCodes
-        versionCode = 3000020
-        versionName = "3.0.0-hardened2"
+        versionCode = 3000030
+        versionName = "3.0.0-hardened3"
     }
 
     splits {
