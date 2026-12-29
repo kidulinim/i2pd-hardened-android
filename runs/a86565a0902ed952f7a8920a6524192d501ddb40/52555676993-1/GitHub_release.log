@@ -1,0 +1,78 @@
+﻿2026-12-29T15:49:31.4215859Z Current runner version: '2.338.2'
+2026-12-29T15:49:31.4237339Z ##[group]Runner Image Provisioner
+2026-12-29T15:49:31.4238191Z Hosted Compute Agent
+2026-12-29T15:49:31.4238688Z Version: 20261111.635
+2026-12-29T15:49:31.4239245Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-29T15:49:31.4239897Z Build Date: 2026-11-11T01:49:01Z
+2026-12-29T15:49:31.4240465Z Worker ID: {f7e7f1e4-daf1-4b42-ad4a-a32b5596c967}
+2026-12-29T15:49:31.4241414Z Region: westus2
+2026-12-29T15:49:31.4241894Z Cloud: Azure
+2026-12-29T15:49:31.4242339Z ##[endgroup]
+2026-12-29T15:49:31.4243626Z ##[group]Operating System
+2026-12-29T15:49:31.4244149Z Ubuntu
+2026-12-29T15:49:31.4244681Z 24.04.5
+2026-12-29T15:49:31.4245120Z LTS
+2026-12-29T15:49:31.4245541Z ##[endgroup]
+2026-12-29T15:49:31.4246088Z ##[group]Runner Image
+2026-12-29T15:49:31.4246603Z Image: ubuntu-24.04
+2026-12-29T15:49:31.4247101Z Version: 20261129.29.1
+2026-12-29T15:49:31.4248172Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-29T15:49:31.4249490Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-29T15:49:31.4250283Z ##[endgroup]
+2026-12-29T15:49:31.4251563Z ##[group]GITHUB_TOKEN Permissions
+2026-12-29T15:49:31.4253147Z Contents: write
+2026-12-29T15:49:31.4253734Z Metadata: read
+2026-12-29T15:49:31.4254264Z ##[endgroup]
+2026-12-29T15:49:31.4255896Z Secret source: Actions
+2026-12-29T15:49:31.4257136Z Cache mode: write
+2026-12-29T15:49:31.4257721Z Prepare workflow directory
+2026-12-29T15:49:31.4524288Z Prepare all required actions
+2026-12-29T15:49:31.4604329Z Getting action download info
+2026-12-29T15:49:31.9293999Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-29T15:49:32.3573516Z Complete job name: GitHub release
+2026-12-29T15:49:32.4341722Z ##[group]Run actions/download-artifact@v4
+2026-12-29T15:49:32.4342540Z with:
+2026-12-29T15:49:32.4342935Z   name: i2pd-hardened-android
+2026-12-29T15:49:32.4343405Z   path: dist
+2026-12-29T15:49:32.4343789Z   merge-multiple: false
+2026-12-29T15:49:32.4344260Z   repository: kidulinim/i2pd-hardened-android
+2026-12-29T15:49:32.4344768Z   run-id: 52555676993
+2026-12-29T15:49:32.4345287Z ##[endgroup]
+2026-12-29T15:49:33.0645959Z Downloading single artifact
+2026-12-29T15:49:33.1558912Z (node:1935) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-29T15:49:33.1561584Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-29T15:49:33.7617316Z Preparing to download the following artifacts:
+2026-12-29T15:49:33.7619335Z - i2pd-hardened-android (ID: 18158937720, Size: 6921559, Expected Digest: sha256:156c640e0c49aae96012c76a1a69f7f57cb6cda383104f43ccf2f14af7068c83)
+2026-12-29T15:49:34.1398458Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/032b00d3-4cf5-8472-a304-e8cbbb485b72/workflow-job-run-11d1b95c-7337-5580-817c-3cf283ec96da/artifacts/d6fbab7240d0eb4b3d258528b2964420dce3df1855248a72397325cb72c8a60c.zip
+2026-12-29T15:49:34.1404788Z Starting download of artifact to: /home/runner/work/i2pd-hardened-android/i2pd-hardened-android/dist
+2026-12-29T15:49:34.4367056Z (node:1935) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-29T15:49:35.1784301Z SHA256 digest of downloaded artifact is 156c640e0c49aae96012c76a1a69f7f57cb6cda383104f43ccf2f14af7068c83
+2026-12-29T15:49:35.1785255Z Artifact download completed successfully.
+2026-12-29T15:49:35.1785638Z Total of 1 artifact(s) downloaded
+2026-12-29T15:49:35.1788742Z Download artifact has finished successfully
+2026-12-29T15:49:35.2009821Z ##[group]Run cd dist
+2026-12-29T15:49:35.2010108Z [36;1mcd dist[0m
+2026-12-29T15:49:35.2010315Z [36;1msha256sum *.apk > SHA256SUMS[0m
+2026-12-29T15:49:35.2010903Z [36;1mcert=$(sed -n 's/^signing certificate SHA-256: //p' signing-certificate.txt)[0m
+2026-12-29T15:49:35.2011644Z [36;1m[ -n "$cert" ] || { echo "::error::no signing certificate in the build's output"; exit 1; }[0m
+2026-12-29T15:49:35.2011997Z [36;1m{[0m
+2026-12-29T15:49:35.2012247Z [36;1m  echo "i2pd-hardened for Android, arm64 (64-bit ARM phones)."[0m
+2026-12-29T15:49:35.2012791Z [36;1m  echo "Application id io.github.kidulinim.i2pd.hardened: installs next to the PurpleI2P app, not as its update."[0m
+2026-12-29T15:49:35.2013563Z [36;1m  echo "Core: https://github.com/kidulinim/i2pd-hardened. Not affiliated with or endorsed by the PurpleI2P project."[0m
+2026-12-29T15:49:35.2014034Z [36;1m  echo[0m
+2026-12-29T15:49:35.2014387Z [36;1m  echo "Signing certificate (compare before the first install, it never changes):"[0m
+2026-12-29T15:49:35.2014729Z [36;1m  echo '```'[0m
+2026-12-29T15:49:35.2014909Z [36;1m  echo "$cert"[0m
+2026-12-29T15:49:35.2015089Z [36;1m  echo '```'[0m
+2026-12-29T15:49:35.2015261Z [36;1m  echo[0m
+2026-12-29T15:49:35.2015530Z [36;1m  echo "Moving from the PurpleI2P app: see HARDENED.md in the repository."[0m
+2026-12-29T15:49:35.2015850Z [36;1m} > notes.md[0m
+2026-12-29T15:49:35.2016149Z [36;1mgh release create "$GITHUB_REF_NAME" *.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" \[0m
+2026-12-29T15:49:35.2016603Z [36;1m  --title "i2pd-hardened Android $GITHUB_REF_NAME" --notes-file notes.md[0m
+2026-12-29T15:49:35.2059853Z shell: /usr/bin/bash -e {0}
+2026-12-29T15:49:35.2060090Z env:
+2026-12-29T15:49:35.2062504Z   GH_TOKEN: ***
+2026-12-29T15:49:35.2062695Z ##[endgroup]
+2026-12-29T15:49:41.2032524Z https://github.com/kidulinim/i2pd-hardened-android/releases/tag/3.0.0-hardened4
+2026-12-29T15:49:41.2138821Z Cleaning up orphan processes
+2026-12-29T15:49:41.2471654Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
